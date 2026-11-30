@@ -1,6 +1,12 @@
 # 06 · Travail en cours (version actuelle et suite)
 
-## Version actuelle : v45 (26/11/2026, PC PERSO JULIEN)
+## Version actuelle : v46 (30/11/2026, PC PERSO JULIEN)
+`schema/generes/release/TTK_2026-11-30_v46.xrs` : comme la v45, sauf B7 (demande S17 du dépôt TTK-AUTOMATISME, décision de Julien du 26/11). Tous contrôles à 0 (verifier : 0 erreur, 28 attentions connues ; chevauchements 0). v45 dans old/ (non réenregistrée par WinRelais).
+- B7 (f64) : champ 3 « RS PRO 0350398 » (avant « Type K (réf. à définir) »), caractéristique « Type K » (affichée au f64), référence constructeur RS PRO / 0350398. Raccordement, voie AI0 de K3, câble W8 et bornes X64 inchangés.
+- Nomenclature : `B7;64;Thermocouple tête;RS PRO 0350398;Type K;RS PRO;0350398`.
+- Suite : relecture de la v46 ; inchangé pour le reste (v45 ci-dessous).
+
+## Version précédente : v45 (26/11/2026, PC PERSO JULIEN)
 `schema/generes/release/TTK_2026-11-26_v45.xrs` : comme la v44, QM1 / QM2 en GV2ME10 (réglage 6,3 A). Tous contrôles à 0. v44 dans old/ (non réenregistrée).
 Rapport : `docs/RAPPORT_v45_2026-11-26.md` (vérification du GV2ME10 à pleine charge, précision de vitesse).
 - Suite : régler QM1 / QM2 à 6,3 A ; relecture de la v45 ; `implantation/generateur/saisie.json` : QM1 / QM2 en « Schneider GV2ME10 » (corrigé le 26/11, accord de Julien ; schéma inchangé) ; implantation à régénérer ; freins (D17), TIA.

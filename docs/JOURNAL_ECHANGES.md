@@ -548,3 +548,8 @@ Une entrée par échange : date, sujet, décisions [D], points ouverts [?], remi
 - Julien : « régénère la v16 sans le à vérifier ».
 - Fait : v16 indice F (v15 dans `old/`) ; contrôle 0 / 0 / 0 ; page 3 relue. Commit local, push sur accord.
 - Julien : « Oui, pousse » (v16). Fait : poussé sur `main`.
+
+
+## 30/11/2026 : v46, B7 (S17)
+- Julien : demande S17 (venue du dépôt TTK-AUTOMATISME) : reporter la référence RS PRO 0350398 (type K) sur B7, rien d'autre.
+- Fait : `ttk_schema.py` (fab « RS PRO 0350398 », carac « Type K », RefConstructeur RS PRO / 0350398) ; v45 non réenregistrée, passée dans old/ ; v46 générée ; diff avec la v45 : seulement B7 (champ 3, « Type K » affiché au f64, référence, ligne de nomenclature) ; contrôles à 0. Mémoire 02, 05, 06, 10, README, CLAUDE.md. Commit local, push sur accord.

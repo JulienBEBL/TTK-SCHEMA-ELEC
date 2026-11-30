@@ -1930,7 +1930,8 @@ f = "53"
 k531 = maitre(C + "Siemens_6ES7231-5QF50-0XB0_SM1231_TC_G2.xsy", "K531", f, 4800, 12000, wrap=30)
 W(f, [k531["L+"], (4800, RAIL24_Y)], "24")
 W(f, [k531["M"], (5600, RAIL0_Y)], "0V")
-REP["B531"]["fab"] = REP["B531"]["fab"] or "Type K"
+# S17 (Julien 26/11, dépôt TTK-AUTOMATISME) : B7 = RS PRO 0350398, type K ; raccordement et voie AI0 inchangés
+REP["B531"].update({"fab": "RS PRO 0350398", "carac": "Type K"})
 REP["B531"]["loc"] = "+M"                    # thermocouple de la tête d'extrusion, sur la machine (01_PROJET)
 # v37 (revue Krizox, D08) : -B7 -> fils -> boîte +BJM -> câble W8 -> bornes -X63 -> -K3 ; -B7 remonté de 2000
 # v39 (Julien 24/11 : trop serré, 24 V / 0 V mal placés) : thermocouple, boîte et bornes décalés de 4000 à droite
@@ -1938,7 +1939,8 @@ REP["B531"]["loc"] = "+M"                    # thermocouple de la tête d'extrus
 # plus de fils horizontaux au-dessus des voies de réserve AI1 à AI7) ; 1200 à droite des fils 24 V / 0 V du module
 # v42 (Julien 26/11 : « le numéro du fil est dans le symbole ») : le thermocouple de la librairie a ses broches en haut,
 # les fils descendaient à travers son dessin ; symbole retourné (CUSTOM Thermocouple_bas, broches en bas)
-b531 = maitre(C + "Thermocouple_bas.xsy", "B531", f, k531["AI0+"].x, 5200, prefix="B", fpos=(1400, -1200), align=0)
+b531 = maitre(C + "Thermocouple_bas.xsy", "B531", f, k531["AI0+"].x, 5200, ref=("RS PRO", "", "0350398"), prefix="B",
+              fpos=(1400, -1200), align=0)
 # 02/11 : 2 bornes pour thermocouple (référence à définir, pas encore achetée), entre le câble W8 et -K3
 REP["X701.41"] = REP["X701.42"] = {"des": "Borne thermocouple (PT 2,5, Julien 18/11)", "fab": "", "carac": "", "loc": "+A1"}
 xa_, xb_ = k531["AI0+"].x, k531["AI0-"].x

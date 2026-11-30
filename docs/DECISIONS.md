@@ -675,3 +675,7 @@ Statut : [D] décision de Julien · [C] confirmé · [H] hypothèse · [?] ouver
 - [H] Pas-à-pas W9 / W10 laissés en PT 2,5 (comme X20 dans l'armoire) ; largeur de la borne de terre PT 4 prise à 6,2 mm, à vérifier.
 - [D] Julien (26/11) : pas-à-pas W9 / W10 en PT 2,5 dans la boîte ; [C] borne de terre PT 4 = 6,2 mm.
 - [C] Implantation v16 (indice F) : sans « à vérifier », contrôle 0 / 0 / 0, aucun point ouvert.
+
+## 30/11/2026 : v46, référence du thermocouple B7 (S17)
+- [D] Julien (26/11, dépôt TTK-AUTOMATISME, demande S17) : B7 (température tête, AI0 de la SM 1231 TC) = **RS PRO 0350398, type K**, fabricant RS PRO. Raccordement et voie inchangés.
+- [C] v46 : champ 3, caractéristique et référence constructeur de B7 mis à jour (`ttk_schema.py`) ; seul changement du .xrs ; contrôles 0 problème, 0 erreur, 0 chevauchement.

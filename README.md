@@ -9,7 +9,7 @@ Assistant : lire d'abord `CLAUDE.md`, puis `memoire/` (README, 10, puis 01 à 09
 ## État actuel (26/11/2026)
 | | |
 |---|---|
-| Dernière version | **v45**, `schema/generes/release/TTK_2026-11-26_v45.xrs` (rapport `docs/RAPPORT_v45_2026-11-26.md`) |
+| Dernière version | **v46**, `schema/generes/release/TTK_2026-11-30_v46.xrs` (30/11 : B7 = RS PRO 0350398, type K ; détail dans `memoire/06_EN_COURS.md`) |
 | Contenu | 31 folios, 254 symboles, 708 fils, 93 renvois, 407 numéros de fil, 168 bornes ; boîte +BJM, plans de bornier f70-f73, liste des câbles f80, nomenclature f90-f92 générés par le script |
 | Contrôles | `sh outils/controles/tout.sh <essai.xrs> JJ/MM/AAAA` : tout à 0 (verifier : 0 erreur, 28 attentions connues) |
 | En attente | Relecture de la v45 par Julien dans WinRelais ; points ouverts : `memoire/05_POINTS_OUVERTS.md` |

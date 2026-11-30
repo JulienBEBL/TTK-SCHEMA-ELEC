@@ -71,7 +71,7 @@ Source : symboles CUSTOM posés (`outils/librairie/CUSTOM/`), passation du 29/10
 | K2 | SM 1223 G2 8DI/8DQ 6ES7223-5BH50-0XB0 |
 | K3 | SM 1231 TC G2 6ES7231-5QF50-0XB0 (f63 validé par Julien le 23/10, à revalider après renommage) |
 | K4 | Switch Weidmüller 2682250000 IE-SW-AL05LM-5TX |
-| B7 / W8 | Thermocouple type K, câble de compensation W8 jusqu'aux bornes **X64.11 / X64.12** (PT 2,5), puis K3 [D 17/11, bornes gardées ; X63 renommé X64 en v38] |
+| B7 / W8 | Thermocouple **RS PRO 0350398, type K** (fabricant RS PRO) [D 26/11, S17, dépôt TTK-AUTOMATISME ; dans la release v46 du 30/11], câble de compensation W8 jusqu'aux bornes **X64.11 / X64.12** (PT 2,5), puis K3 [D 17/11, bornes gardées ; X63 renommé X64 en v38] |
 
 ## Câbles multiconducteurs
 - 19G1 et 27G1 : **validés par Julien le 05/11 (Q32)**, dessinés au f70 en v19 (table `CABLES_MULTI` du script). Julien veut utiliser le 27G1 en priorité, ranger par fonction ; conducteur n° = ordre des bornes.
