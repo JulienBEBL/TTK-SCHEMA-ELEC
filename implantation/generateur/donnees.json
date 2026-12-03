@@ -1,5 +1,5 @@
 {
- "source": "schema/generes/release/TTK_2026-11-26_v45.xrs",
+ "source": "schema/generes/release/TTK_2026-11-30_v46.xrs",
  "folios": {
   "0": "01",
   "1": "02",
@@ -6959,7 +6959,7 @@
   },
   "B7": {
    "designation": "Thermocouple tête",
-   "reference": ""
+   "reference": "0350398"
   },
   "EL1": {
    "designation": "Éclairage armoire n°1",
@@ -7171,9 +7171,9 @@
   "document": {
    "titre": "Armoire +A1 : implantation et borniers",
    "machine": "Machine de tressage TTK, n° 001-EU",
-   "indice": "F",
-   "version": "v16",
-   "date": "26/11/2026",
+   "indice": "G",
+   "version": "v17",
+   "date": "03/12/2026",
    "auteur": "THRO.J",
    "societe": "BEBL",
    "revisions": [
@@ -7206,6 +7206,11 @@
      "F",
      "26/11/2026",
      "Boîte +BJM-X1 : terre PT 4 (6,2 mm) et pas-à-pas W9 / W10 en PT 2,5 confirmés (Julien 26/11), mention « à vérifier » retirée. Bornes inchangées."
+    ],
+    [
+     "G",
+     "03/12/2026",
+     "Page 4 ajoutée : porte gauche (S1, S4, H2, H4 ; H3 supprimé, Julien 03/12) et fond de l'armoire (14 presse-étoupes sur la plaque arrière, alignés sous le rail R5). Cotes relevées par Julien le 03/12 (approximatives)."
     ]
    ]
   },
@@ -7873,8 +7878,8 @@
     "RS PRO 194-0417"
    ],
    [
-    "S1, S4, H2, H3, H4",
-    "Porte gauche : raccordés par les bornes de porte du rail R4",
+    "S1, S4, H2, H4",
+    "Porte gauche : raccordés par les bornes de porte du rail R4 ; perçages page 4 (H3 supprimé le 03/12)",
     ""
    ]
   ],
@@ -9041,6 +9046,168 @@
     "PPMM0104",
     "Tableau V1 : « câble sonde TF moteur »"
    ]
-  ]
+  ],
+  "facade": {
+   "_note": "Relevé Julien 03/12 (note vocale), cotes approximatives. Repère : coin haut gauche de la zone utile, face intérieure de la porte gauche.",
+   "porte": "Porte gauche (armoire IDE BIG18012040POD, 2 portes)",
+   "zone_utile": [
+    400,
+    1500
+   ],
+   "largeur_mesuree": 450,
+   "appareils": [
+    [
+     "H2",
+     "Voyant blanc 230 V « sous tension »",
+     "RS 763-7937, Ø22",
+     150,
+     100,
+     "#ffffff",
+     11,
+     0
+    ],
+    [
+     "H4",
+     "Voyant rouge 24 V « défaut machine »",
+     "Schneider XB4BVB4, Ø22",
+     250,
+     100,
+     "#e03030",
+     11,
+     0
+    ],
+    [
+     "S4",
+     "BP noir affleurant « réarmement », 1 NO",
+     "Schneider XB4BA21, Ø22",
+     250,
+     190,
+     "#262626",
+     11,
+     0
+    ],
+    [
+     "S1",
+     "Arrêt d'urgence Ø40, étiquette jaune Ø60",
+     "XB5AS8442 + ZBY9120, Ø22",
+     150,
+     300,
+     "#e03030",
+     20,
+     30
+    ]
+   ],
+   "percage": 22.5,
+   "supprime": "H3 (voyant « 24VELEC présent ») supprimé par Julien le 03/12 : redondant (sans 24VELEC, IHM et CPU sont éteintes). Ses bornes X21.21 / X21.22 et le voyant sont encore au schéma : à retirer à la prochaine version du schéma."
+  },
+  "fond": {
+   "_note": "Relevé Julien 03/12 : surface utile 900 x 300 mm, 4 plaques pleines de 90 cm sur la profondeur (≈ 90-100 mm de large, chevauchées). Presse-étoupes : tous en stock (Julien 03/12). Tailles [H] à contrôler avec les presse-étoupes réels et le diamètre des câbles.",
+   "longueur": 900,
+   "profondeur": 300,
+   "plaques": 4,
+   "decalage": 100,
+   "marge": 30,
+   "jeu": 10,
+   "trou": {
+    "M16": 16.5,
+    "M20": 20.5,
+    "M25": 25.5
+   },
+   "corps": {
+    "M16": 22,
+    "M20": 27,
+    "M25": 33
+   },
+   "presse_etoupes": [
+    [
+     "W13",
+     "M16",
+     "standard",
+     "XPE1 (barrette de terre, haut gauche) par la goulotte verticale gauche"
+    ],
+    [
+     "PN4",
+     "M25",
+     "fendu RJ45",
+     "switch K4 (R3) par la goulotte verticale gauche puis GH2"
+    ],
+    [
+     "W11",
+     "M25",
+     "CEM",
+     "R5 tronçon 1"
+    ],
+    [
+     "W12",
+     "M25",
+     "CEM",
+     "R5 tronçon 1"
+    ],
+    [
+     "W14",
+     "M20",
+     "standard",
+     "R5 tronçons 2-3 (CEM si le câble est blindé)"
+    ],
+    [
+     "W8",
+     "M16",
+     "CEM",
+     "R5 tronçons 2-3"
+    ],
+    [
+     "W3",
+     "M16",
+     "CEM",
+     "R5 tronçons 2-3"
+    ],
+    [
+     "W6",
+     "M16",
+     "CEM",
+     "R5 tronçons 2-3"
+    ],
+    [
+     "W9",
+     "M20",
+     "CEM",
+     "R5 tronçons 2-3"
+    ],
+    [
+     "W10",
+     "M20",
+     "CEM",
+     "R5 tronçons 2-3"
+    ],
+    [
+     "W4",
+     "M20",
+     "CEM",
+     "R5 tronçon 4"
+    ],
+    [
+     "W2",
+     "M25",
+     "CEM",
+     "R5 tronçon 4"
+    ],
+    [
+     "W5",
+     "M25",
+     "CEM",
+     "R5 tronçon 4"
+    ],
+    [
+     "W1",
+     "M25",
+     "standard",
+     "R5 tronçon 4 (X10), puis QS1 ; ou par le haut selon le client"
+    ]
+   ],
+   "cibles_fixes": {
+    "W13": 30,
+    "PN4": 80
+   }
+  }
  }
 }

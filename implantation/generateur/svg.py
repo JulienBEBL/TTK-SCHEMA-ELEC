@@ -62,6 +62,11 @@ class Page:
         self.el.append(f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" '
                        f'stroke="{stroke}" stroke-width="{sw}"{d}{m}/>')
 
+    def cercle(self, cx, cy, r, fill="none", stroke="#000", sw=0.25, dash=None):
+        d = f' stroke-dasharray="{dash}"' if dash else ""
+        self.el.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r:.2f}" fill="{fill}" stroke="{stroke}" '
+                       f'stroke-width="{sw}"{d}/>')
+
     def poly(self, pts, fill="none", stroke="#000", sw=0.25, dash=None, fleche=False):
         d = f' stroke-dasharray="{dash}"' if dash else ""
         m = ' marker-end="url(#fl)"' if fleche else ""

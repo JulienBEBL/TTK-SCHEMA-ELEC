@@ -191,3 +191,11 @@ Fichiers : `release/TTK_implantation_2026-11-26_v15.pdf` (3 pages A3) + `_verifi
 Fichiers : `release/TTK_implantation_2026-11-26_v16.pdf` (3 pages A3) + `_verification.md` ; v15 dans `old/`.
 - Demande de Julien : régénérer sans « à vérifier » (terre PT 4 6,2 mm et W9 / W10 en PT 2,5 confirmés). Seule la note de la page 3 et l'indice changent.
 - Contrôle : 0 / 0 / 0, aucun point ouvert ; page 3 relue.
+
+## v17 (indice G) — 03/12/2026 (schéma v46), PC PERSO JULIEN
+Fichiers : `release/TTK_implantation_2026-12-03_v17.pdf` (4 pages A3) + `_verification.md` ; v16 dans `old/`.
+- Demande de Julien (03/12, dépôt TTK-AUTOMATISME) : porte et fond de l'armoire au dossier, d'après son relevé du 03/12 (cotes approximatives). Rendu validé (« Oui, intègre »).
+- Page 4 : porte gauche (zone utile 400 x 1500 : S1, S4, H2, H4, perçage Ø22,5, cotes depuis le coin haut gauche) ; fond 900 x 300, 4 plaques, 14 presse-étoupes sur la plaque arrière.
+- `saisie.json` : `facade`, `fond` ; `hors_plaque` porte sans H3. `generer.py` : `positions_pe()` (x = milieu des groupes R5 du câble moins 100 mm, entraxe ≥ corps + 10 mm), `page_porte_fond()`. `svg.py` : `cercle()`.
+- Contrôle : 0 / 0 / 0 (schéma v46).
+- Hypothèses [H] : plaque 1100 centrée sur le fond 900 ; tailles M16 / M20 / M25 ; corps 22 / 27 / 33 mm ; 4 plaques de 75 mm visibles.

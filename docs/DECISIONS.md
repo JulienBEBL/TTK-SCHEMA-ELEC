@@ -679,3 +679,12 @@ Statut : [D] décision de Julien · [C] confirmé · [H] hypothèse · [?] ouver
 ## 30/11/2026 : v46, référence du thermocouple B7 (S17)
 - [D] Julien (26/11, dépôt TTK-AUTOMATISME, demande S17) : B7 (température tête, AI0 de la SM 1231 TC) = **RS PRO 0350398, type K**, fabricant RS PRO. Raccordement et voie inchangés.
 - [C] v46 : champ 3, caractéristique et référence constructeur de B7 mis à jour (`ttk_schema.py`) ; seul changement du .xrs ; contrôles 0 problème, 0 erreur, 0 chevauchement.
+
+## 03/12/2026 : implantation v17, porte et fond
+- [D] Julien (03/12) : **H3 (voyant 24VELEC) supprimé** ; porte gauche = S1, S4, H2, H4, en haut ; voyants Ø22 ; QS1 manœuvré armoire ouverte, pas de poignée extérieure.
+- [D] Câbles vers la machine par le bas ; W1 par le haut ou le bas selon le client ; PN4 par un presse-étoupe fendu.
+- [C] Julien (03/12) : tous les presse-étoupes nécessaires sont en stock.
+- [C] Relevé de Julien (03/12, approximatif) : porte utile 400 x 1500, largeur ≈ 450 ; fond utile 900 x 300, 4 plaques pleines de 900 mm, ≈ 90-100 mm de large, chevauchées.
+- [D] Placement validé (« Oui, intègre ») : 14 presse-étoupes en une rangée sur la plaque arrière, chacun sous son groupe R5 ; W13 et PN4 à gauche (goulotte verticale gauche). Tailles et plaque centrée : [H].
+- [?] Largeur de porte 450 contre ≈ 600 attendu (1200 à 2 portes) ; côté des charnières ; bande percable de la plaque 1 ; hauteur libre sous GH5.
+- [?] Schéma : H3, ses bornes X21.21 / X21.22 et son fil à retirer à la prochaine version (pas fait en v46).

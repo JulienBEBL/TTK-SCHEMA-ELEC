@@ -527,7 +527,8 @@ def page_borniers():
     p = nouvelle("Détail des borniers R4 et R5 (vue de face, bornes x 1,2) et distribution 24 V du rail R3")
     cadre(p)
     y, xd = rangee(p, br["après XD1 : services 230 V, puis porte"], 24,
-                   "Rail R4, après XD1 : éclairage, ventilation, porte (S1, S4, H3, H4, puis H2 230 V après la vis)")
+                   "Rail R4, après XD1 : éclairage, ventilation, porte (S1, S4, H3 supprimé le 03/12, H4, "
+                   "puis H2 230 V après la vis)")
     legende_etroite(p, xd + 6, 30)
     y, xd = rangee(p, br["tronçon 1"], y + 3, "Rail R5 (45°), tronçon 1 : pupitre W11, machine W12 (par +BJM)")
     y, xd = rangee(p, br["tronçons 2 et 3"], y + 3, "Rail R5, tronçons 2 et 3 : B2, thermocouple, sondes TF, pas-à-pas")
@@ -557,6 +558,157 @@ def page_boite():
     for n in notes:
         y = p.bloc(16, y, "• " + n, 2.4, maxw=222) + 0.8
     legende_etroite(p, 300, 162, bas="Bas : appareil (+M, +P1)", terre="Terre V/J PT 4 (6,2)")
+    return p
+
+
+def positions_pe():
+    """v17 : x de chaque presse-étoupe sur le fond (mm depuis le bord gauche intérieur).
+
+    Cible = milieu des groupes R5 du câble (plaque centrée sur le fond : x fond = x plaque - décalage) ;
+    W13 / PN4 : cibles fixes. Puis entraxe >= demi-corps + demi-corps + jeu, de gauche à droite,
+    et retour vers la gauche si la rangée dépasse la marge de droite."""
+    F = S["fond"]
+    cent = {}
+    for br in S["borniers"]:
+        if br["rail"] != "R5":
+            continue
+        disposer(br)
+        for g in br["groupes"]:
+            cent.setdefault(g["cable"], []).append((g["_x"][0] + g["_x"][1]) / 2)
+    pe = F["presse_etoupes"]
+    xs, err = [], []
+    for i, (cab, taille, _, _) in enumerate(pe):
+        if cab in F["cibles_fixes"]:
+            t = F["cibles_fixes"][cab]
+        elif cab in cent:
+            t = sum(cent[cab]) / len(cent[cab]) - F["decalage"]
+        else:
+            err.append(f"presse-étoupe {cab} : pas de groupe R5 ni de cible fixe")
+            t = xs[-1] if xs else F["marge"]
+        mini = F["marge"] if not xs else xs[-1] + (F["corps"][pe[i - 1][1]] + F["corps"][taille]) / 2 + F["jeu"]
+        xs.append(max(t, mini))
+    xs[-1] = min(xs[-1], F["longueur"] - F["marge"])
+    for i in range(len(xs) - 2, -1, -1):
+        ecart = (F["corps"][pe[i][1]] + F["corps"][pe[i + 1][1]]) / 2 + F["jeu"]
+        xs[i] = min(xs[i], xs[i + 1] - ecart)
+    if xs[0] < F["marge"] - 0.01:
+        err.append(f"fond : les {len(pe)} presse-étoupes ne tiennent pas sur {F['longueur']} mm")
+    return [round(x / 5) * 5 for x in xs], err
+
+
+def page_porte_fond():
+    """Page 4 (v17, 03/12) : porte gauche (appareils et perçages) et fond de l'armoire (presse-étoupes)."""
+    p = nouvelle("Porte gauche (perçages) et fond de l'armoire (presse-étoupes)")
+    cadre(p)
+    FA, F = S["facade"], S["fond"]
+    # --- détail du haut de la porte, 1:3,5
+    s = 1 / 3.5
+    ox, oy = 16, 30
+    lz, hz = FA["zone_utile"]
+    hv = 450
+    p.text(ox, 25, "Haut de la zone utile de la porte, face avant (1:3,5)", 2.6, gras=True, maxw=125)
+    p.text(ox + lz * s / 2, 28.6, f"{lz} mm utiles", 2.0, ancre="middle", maxw=30)
+    p.poly([(ox, oy + hv * s), (ox, oy), (ox + lz * s, oy), (ox + lz * s, oy + hv * s)], sw=0.4)
+    p.line(ox, oy + hv * s, ox + lz * s, oy + hv * s, sw=0.3, dash="1.5,1")
+    p.text(ox + lz * s / 2, oy + hv * s + 3.2, f"suite de la zone utile (jusqu'à {hz} mm), rien d'autre à percer",
+           1.9, ancre="middle", coul="#555", maxw=lz * s)
+    for rep, des, ref, x, y, coul, r_tete, r_etiq in FA["appareils"]:
+        cx, cy = ox + x * s, oy + y * s
+        if r_etiq:
+            p.cercle(cx, cy, r_etiq * s, fill="#ffd200", stroke="#000", sw=0.2)
+        p.cercle(cx, cy, (r_tete if r_etiq else 15) * s, fill=coul, stroke="#000", sw=0.3)
+        p.cercle(cx, cy, FA["percage"] / 2 * s, fill="none", stroke="#d00000", sw=0.2, dash="0.6,0.4")
+        p.line(cx - 1.2, cy, cx + 1.2, cy, stroke="#d00000", sw=0.15)
+        p.line(cx, cy - 1.2, cx, cy + 1.2, stroke="#d00000", sw=0.15)
+        dx = (r_etiq or 15) * s + 1.8
+        p.text(cx + dx, cy - 0.6, rep, 2.6, gras=True, maxw=10)
+        p.text(cx + dx, cy + 2.6, f"x {x} · y {y}", 2.0, coul="#1f3f7f", maxw=20)
+    # --- vue d'ensemble de la porte, 1:12
+    s2 = 1 / 12
+    ex, ey = 150, 30
+    p.text(ex, 25, "Ensemble (1:12)", 2.4, gras=True, maxw=40)
+    p.rect(ex, ey, lz * s2, hz * s2, sw=0.4)
+    p.rect(ex, ey, lz * s2, hv * s2, fill="#fde9d9", stroke="#c00000", sw=0.2, dash="1,0.6")
+    for rep, des, ref, x, y, coul, r_tete, r_etiq in FA["appareils"]:
+        p.cercle(ex + x * s2, ey + y * s2, 0.9, fill=coul, stroke="#000", sw=0.15)
+    p.text(ex, ey + hz * s2 + 3.4, f"zone utile {lz} x {hz}", 2.0, maxw=45)
+    # --- fond, 1:4
+    s3 = 1 / 4
+    fx, fy = 16, 190
+    L, P = F["longueur"], F["profondeur"]
+    xs, err = positions_pe()
+    p.erreurs.extend(f"p{p.num} {e}" for e in err)
+    p.text(fx, 167, f"Fond de l'armoire vu de dessus, {L} x {P} mm utiles, {F['plaques']} plaques (1:4)", 2.6,
+           gras=True, maxw=225)
+    # tronçons R5 au-dessus (même x : plaque {1100} centrée sur le fond)
+    for br in S["borniers"]:
+        if br["rail"] != "R5":
+            continue
+        disposer(br)
+        a = min(g["_x"][0] for g in br["groupes"]) - F["decalage"]
+        b = max(g["_x"][1] for g in br["groupes"]) - F["decalage"]
+        p.rect(fx + a * s3, 170.5, (b - a) * s3, 3.6, fill="#e8e0f0", stroke="#7030a0", sw=0.2)
+        nom = "R5 " + br["troncon"].split(" (")[0].replace("tronçons", "t").replace("tronçon", "t").replace(" et ", "-")
+        p.text(fx + (a + b) / 2 * s3, 173.2, nom, 1.8, ancre="middle", maxw=(b - a) * s3 - 0.5)
+    hp = P / F["plaques"] * s3
+    for k in range(F["plaques"]):
+        p.rect(fx, fy + k * hp, L * s3, hp, fill="#f2f2f2" if k == 0 else "#ffffff", stroke="#7f7f7f", sw=0.25)
+        if k:
+            p.text(fx + 2, fy + k * hp + hp / 2 + 0.8, f"Plaque {k + 1}" + (" (côté porte)" if k == F["plaques"] - 1
+                   else "") + " : non percée", 2.0, coul="#555", maxw=60)
+    yc = fy + hp / 2
+    fill = {"CEM": "#9fe1cb", "standard": "#d9d9d9", "fendu RJ45": "#cecbf6"}
+    for i, ((cab, taille, typ, dest), x) in enumerate(zip(F["presse_etoupes"], xs)):
+        cx = fx + x * s3
+        p.cercle(cx, yc, F["corps"][taille] / 2 * s3, fill=fill[typ], stroke="#000", sw=0.25)
+        p.cercle(cx, yc, F["trou"][taille] / 2 * s3, fill="none", stroke="#d00000", sw=0.15, dash="0.5,0.3")
+        yl = 179.5 if i % 2 == 0 else 184.5
+        p.line(cx, yl + 1.2, cx, yc - F["corps"][taille] / 2 * s3, stroke="#7f7f7f", sw=0.12, dash="0.6,0.4")
+        p.text(cx, yl, cab, 2.0, ancre="middle", gras=True, maxw=8)
+    p.text(fx, fy + P * s3 + 4, "Haut : arrière (plaque de fond, bornier R5). Bas : côté porte. Seule la plaque 1 "
+                                "(arrière) est percée.", 2.1, maxw=225)
+    p.text(fx, fy + P * s3 + 8, "Cercle plein : corps du presse-étoupe ; tireté rouge : perçage.", 2.1, maxw=225)
+    # --- colonne de droite : tableaux et notes
+    x0, y = 250, 26
+    p.text(x0, y, "Porte gauche : appareils (perçage Ø22,5)", 2.8, gras=True, maxw=155)
+    cols = [(x0, "Repère", 10), (x0 + 11, "Désignation", 64), (x0 + 76, "Référence", 46), (x0 + 123, "x", 10),
+            (x0 + 134, "y", 10)]
+    y += 5
+    p.rect(x0 - 1, y - 3.2, 156, 4.4, fill="#eeeeee", sw=0.15)
+    for xc, t, w in cols:
+        p.text(xc, y, t, 2.2, gras=True, maxw=w)
+    for rep, des, ref, x, yy, *_ in FA["appareils"]:
+        y += 4
+        for (xc, _, w), v in zip(cols, (rep, des, ref, str(x), str(yy))):
+            p.text(xc, y, v, 2.0, maxw=w)
+    y = p.bloc(x0, y + 5, "x / y en mm depuis le coin haut gauche de la zone utile, porte vue de face. " + FA["supprime"],
+               2.1, maxw=155) + 3
+    p.text(x0, y, "Fond : presse-étoupes (plaque 1, de gauche à droite)", 2.8, gras=True, maxw=155)
+    cols = [(x0, "Câble", 10), (x0 + 11, "Taille", 10), (x0 + 22, "Type", 18), (x0 + 41, "x fond", 12),
+            (x0 + 54, "Arrivée dans l'armoire", 101)]
+    y += 5
+    p.rect(x0 - 1, y - 3.2, 156, 4.4, fill="#eeeeee", sw=0.15)
+    for xc, t, w in cols:
+        p.text(xc, y, t, 2.2, gras=True, maxw=w)
+    for (cab, taille, typ, dest), x in zip(F["presse_etoupes"], xs):
+        y += 3.9
+        for (xc, _, w), v in zip(cols, (cab, taille, typ, str(x), dest)):
+            p.text(xc, y, v, 2.0, maxw=w)
+    y += 6
+    notes = [
+        "Cotes relevées par Julien le 03/12, approximatives : porte utile 400 x 1500 (renforts, bords), fond utile "
+        "900 x 300, 4 plaques pleines de 900 mm (≈ 90-100 mm de large, chevauchées : pas de perçage sur un recouvrement).",
+        "À vérifier : largeur de porte mesurée ≈ 450 mm, alors qu'une armoire de 1200 à 2 portes donne ≈ 600 ; côté des "
+        "charnières ; bande percable de la plaque 1 (≥ 40 mm pour un M25).",
+        "x fond : sous le groupe de bornes R5 du câble (plaque de 1100 centrée sur le fond de 900 [H]), entraxe ≥ corps "
+        "+ 10 mm. Puissance à droite, signaux à gauche ; W13 et PN4 montent par la goulotte verticale gauche.",
+        "Tailles [H] : à contrôler avec les presse-étoupes en stock (tous présents, Julien 03/12) et le diamètre réel "
+        "des câbles. Blindage repris à 360° dans les CEM, côté armoire seulement. W1 : par le haut si le client le "
+        "demande. Hauteur libre sous GH5 : à mesurer (rayon de courbure de W2 / W5)."]
+    for n in notes:
+        y = p.bloc(x0, y, "• " + n, 2.1, maxw=155) + 0.6
+    if y > 259:
+        p.erreurs.append(f"p{p.num} colonne de droite trop longue ({y:.0f} mm, cartouche à 262)")
     return p
 
 
@@ -888,6 +1040,7 @@ def main():
     page_plaque()
     page_borniers()
     page_boite()   # v14 : bornier +BJM-X1 (Julien 26/11 : « rajoute »)
+    page_porte_fond()   # v17 : porte gauche et presse-étoupes du fond (Julien 03/12 : « intègre »)
     n = len(PAGES)
     erreurs = []
     for q in PAGES:
