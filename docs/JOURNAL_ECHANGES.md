@@ -558,3 +558,4 @@ Une entrée par échange : date, sujet, décisions [D], points ouverts [?], remi
 ## 03/12/2026 : implantation v17 (porte et fond)
 - Julien (dépôt TTK-AUTOMATISME) : perçages de porte et presse-étoupes du bas ; H3 supprimé ; relevé des cotes ; « Oui, intègre ».
 - Fait : page 4 du dossier (porte gauche, fond, 14 presse-étoupes), v17 indice G, contrôle 0 / 0 / 0. Commit local, push sur accord.
+- Julien : « Oui, pousse » (v17). Fait : poussé sur `main`.
