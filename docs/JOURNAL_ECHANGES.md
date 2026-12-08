@@ -582,3 +582,7 @@ Une entrée par échange : date, sujet, décisions [D], points ouverts [?], remi
 - Fait : v48 : H2 = RS PRO 763-7937 (f12), H4 = Schneider XB4BVB4 (f63) ; diff avec la v47 : seulement ces champs, la référence constructeur et la nomenclature ; tous contrôles à 0 (tout.sh) ; v47 dans old/. Implantation v18 inchangée (références déjà en page 4).
 - Contrôle de la mémoire : chemins cités vérifiés (6 anciennes releases pointées vers old/ dans 06), X60.41-42 -> X61.41-42 (03), H4 au f63 (02), points H2 / H4 et implantation fermés (05, 08), versions à jour (README, CLAUDE.md, 10).
 - Julien a demandé le push : fait (commits v47 / implantation v18 / v48).
+
+## 08/12/2026 : schéma et implantation à jour ?
+- Julien : « implantation et schéma tous à jour et OK les 2 ? »
+- Réponse : oui pour tout ce qui est décidé (schéma v48, implantation v18, contrôles à 0). Réserves : implantation tirée de la v47 (cartouche « source v47 », contenu identique) ; relecture de Julien dans WinRelais pas faite ; points ouverts de la page 4 (largeur de porte, charnières, tailles des presse-étoupes [H]) ; dépôt automate encore en v46.
