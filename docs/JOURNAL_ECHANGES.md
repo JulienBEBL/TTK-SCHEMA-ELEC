@@ -570,3 +570,4 @@ Une entrée par échange : date, sujet, décisions [D], points ouverts [?], remi
 - Julien : « je mettrais du rouge, je ne l'utilise pas ; mon 24VSEC et 24VELEC sont en violet et gris déjà. OK pour le rouge ? » ; « mets à jour le schéma élec ».
 - Réponse : rouge OK (rouge = commande en alternatif dans la norme, aucune sur TTK ; 1,5 mm² rouge en stock). Signalé : la mémoire disait 24VELEC rouge (20/11) ; quel 24 V est violet à confirmer.
 - Fait : v47 (H3, X21.21 / X21.22 et fils retirés), `saisie.json` suit ; contrôles à 0 ; v46 dans old/ ; rapport `docs/RAPPORT_v47_2026-12-08.md` ; mémoire (02, 03, 04, 05, 06, 10, README), README, CLAUDE.md. Écart CUSTOM signalé (symbole pas-à-pas du 01/12 hors dépôt).
+- Julien : « Oui, pousse » (v47). Fait : poussé sur `main`.
