@@ -25,7 +25,7 @@ Source : symboles CUSTOM posés (`outils/librairie/CUSTOM/`), passation du 29/10
 | XD1 (ancien X14) | Legrand 004280, prise 2P+T 16 A | |
 | EV1 / EV2 | IDE VF92AC, ventilateurs 230 V | |
 | EL1 / EL2 | RS PRO 194-0417, éclairage LED armoire | |
-| H2 | Voyant 230 V présence tension | piqué sur L3 + N du bus (f12), câblé en 2,5 mm² ; ajouté au tableau le 03/11 (référence à relever) |
+| H2 | Voyant 230 V présence tension, **RS PRO 763-7937** (blanc, Ø22) [D 08/12, Julien ; relevé du 03/12], schéma v48 | piqué sur L3 + N du bus (f12), câblé en 2,5 mm² |
 
 ## Variateurs et moteurs (f31, f32)
 | Repère | Matériel | Remarque |
@@ -61,7 +61,7 @@ Source : symboles CUSTOM posés (`outils/librairie/CUSTOM/`), passation du 29/10
 | B2 | ifm MN508S (RS 016-3138), capteur magnétique **codé** (confirmé par Julien le 02/11) | 2 NO + 1 NF, M12, 24 V 50 mA ; homologation sécurité et actionneur à vérifier |
 | B3 à B6 | RS PRO 902-6874 (Julien 17/11), contact **NF 11-12** [D 18/11, v32 ; avant : NO] | 0 = fin de course atteinte (fil coupé vu comme fin de course) |
 | H1 | RS PRO 199-9760, colonne 3 couleurs | |
-| H4 | Voyant défaut | H3 (24 V ELEC présent) **supprimé** [D 03/12, Julien], retiré du schéma en v47 (08/12) |
+| H4 | Voyant défaut, **Schneider XB4BVB4** (rouge 24 V, Ø22) [D 08/12, Julien ; relevé du 03/12], schéma v48 | H3 (24 V ELEC présent) **supprimé** [D 03/12, Julien], retiré du schéma en v47 (08/12) |
 | P1 | Siemens KTP700 Basic PN 6AV2123-2GB03-0AX0 | |
 
 ## Automate et réseau (f60 à f63, switch f30)
@@ -110,7 +110,7 @@ Le schéma actuel demande 5 potentiels séparés (L+ capteurs pour les infos, vo
 | S1 | AU armoire (déjà par bornes X41.5x / X60.4x) | 41, 60 |
 | S4 | Bouton de réarmement XB4BA21 (boucle Y1-Y2 de KA1) | 40 |
 | H2 | Voyant « armoire sous tension » 230 V, blanc | 12 |
-| H4 | Voyant « défaut machine », rouge (sortie Q8.4) | 62 |
+| H4 | Voyant « défaut machine », rouge (sortie Q8.4) | 63 |
 H1 n'est pas sur la porte : c'est la colonne lumineuse de la machine.
 
 ## Câbles et bornes : décisions du 17/11

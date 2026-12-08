@@ -1023,7 +1023,8 @@ def decrit(xsy, rep, f, x, y, des, **kw):
     champs = {2: des}
     if kw.pop("nomenc", False):            # v34 : fabricant et caractéristiques écrits (non affichés) pour la nomenclature
         champs.update({3: REP.get(rep, {}).get("fab", ""), 4: REP.get(rep, {}).get("carac", "")})
-    return g.place(xsy, rep, F[f], x, y, champs=champs, ref=(), compact=False, shown=(2,),
+    ref = kw.pop("ref", ())               # v48 : référence constructeur possible (H4)
+    return g.place(xsy, rep, F[f], x, y, champs=champs, ref=ref, compact=False, shown=(2,),
                    loc=loc(rep), **kw)
 
 
@@ -1128,9 +1129,10 @@ BUS13 = {"L1": 2400, "L2": 3200, "L3": 4000, "N": 4800}
 q132 = maitre(nft, "Q132", f, 4000, 5600)
 q133 = maitre(nft, "Q133", f, 9600, 5600)
 q134 = maitre(C + "Schneider_A9F75204_iC60N_2P_4A_D.xsy", "Q134", f, 15200, 5600)
-REP["H2"] = {"des": "Voyant porte : armoire sous tension (230 V)", "fab": "À définir", "carac": "230 V CA - blanc",
+# v48 (Julien 08/12) : H2 = RS PRO 763-7937 (relevé du 03/12, implantation page 4)
+REP["H2"] = {"des": "Voyant porte : armoire sous tension (230 V)", "fab": "RS PRO 763-7937", "carac": "230 V CA - blanc",
             "loc": "+A1"}
-h2 = maitre("Signalisation et voyants\\Voyant.xsy", "H2", f, 21600, 6800, fpos=(600, 400), wrap=22)   # 6400 -> 6800 (Julien, v26)
+h2 = maitre("Signalisation et voyants\\Voyant.xsy", "H2", f, 21600, 6800, ref=("RS PRO", "", "763-7937"), fpos=(600, 400), wrap=22)   # 6400 -> 6800 (Julien, v26)
 # piquages : 24 V sur L1, 48 V sur L2, voyant sur L3
 for q, pin, ph in ((q132, ("N", 0), "N"), (q132, "1", "L1"), (q133, ("N", 0), "N"), (q133, "1", "L1"),
                    (q134, "1", "N"), (q134, "3", "L2")):
@@ -1880,9 +1882,11 @@ XCOM = col["GN"].x + 1600
 BJCOL = {c: bjm(f, col[c].x, 14800, "W12", n) for c, n in (("RD", 13), ("OG", 14), ("GN", 15))}
 BJCOL["COM"] = bjm(f, XCOM, 14800, "W12", 16)
 bcom = borne("X701.46", f, XCOM, 12400)
-REP["P513"] = {"des": "Voyant porte : défaut machine", "fab": "À définir", "carac": "24 V CC - rouge", "loc": "+A1"}
+# v48 (Julien 08/12) : H4 = Schneider XB4BVB4 (relevé du 03/12, implantation page 4)
+REP["P513"] = {"des": "Voyant porte : défaut machine", "fab": "Schneider XB4BVB4", "carac": "24 V CC - rouge", "loc": "+A1"}
 XH4 = XCOM + 2400
-p513 = decrit(voyant, "P513", f, XH4, 13200, "Voyant porte : défaut machine", fpos=(600, 400), wrap=20, prefix="P", nomenc=True)
+p513 = decrit(voyant, "P513", f, XH4, 13200, "Voyant porte : défaut machine", fpos=(600, 400), wrap=20, prefix="P", nomenc=True,
+              ref=("SCHNEIDER ELECTRIC", "", "XB4BVB4"))
 # v40 (Julien 25/11 : bornes de -H4 trop serrées) : 1200 entre chaque borne et le voyant (800 avant)
 bh4a, bh4b = borne("X721.13", f, XH4, 11600), borne("X721.14", f, XH4, 16000)     # porte (05/11)
 # sorties -> appareils : la sortie la plus à gauche descend le plus bas (aucun croisement)

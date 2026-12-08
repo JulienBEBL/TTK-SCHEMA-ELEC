@@ -704,3 +704,6 @@ Statut : [D] décision de Julien · [C] confirmé · [H] hypothèse · [?] ouver
 - [?] H2 / H4 : références pas encore définies (Julien) ; la page 4 de l'implantation (relevé du 03/12) cite RS 763-7937 et Schneider XB4BVB4 : à lever.
 - [C] Symbole `Moteur_pas-a-pas_bipolaire_generique.xsy` créé par Julien (01/12) : copié dans le dépôt, non utilisé par le script.
 - [C] Implantation v18 indice H : H3 retiré de R4 ; page 4 vue de l'intérieur (face de traçage, Julien 07/12) ; contrôle 0 / 0 / 0.
+
+## 08/12/2026 : références de H2 / H4 (v48)
+- [D] Julien : H2 = **RS PRO 763-7937** (voyant blanc 230 V), H4 = **Schneider XB4BVB4** (voyant rouge 24 V), d'après le relevé du 03/12. Reportés au schéma v48 ; contrôles à 0.

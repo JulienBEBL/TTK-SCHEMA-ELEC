@@ -102,7 +102,7 @@ Risques résiduels : sélecteur sans clé (capot shunté en Manu, choix du clien
 - Méthode : `docs/local/METHODE_BORNIERS.md`. Sur f70 / f71 : description de la provenance du fil **des deux côtés** de la borne.
 
 ## Bornes de porte et colonne (v17, 05/11)
-- Porte (règle de Julien : tous les appareils par des bornes ou aucun) : S1 X41.51-54 / X60.41-42, S4 X40.11-12, H2 X12.21-22 (230 V), H4 X63.21-22 (H3 et X21.21-22 supprimés en v47, Julien 03/12).
+- Porte (règle de Julien : tous les appareils par des bornes ou aucun) : S1 X41.51-54 / X61.41-42, S4 X40.11-12, H2 X12.21-22 (230 V), H4 X63.21-22 (H3 et X21.21-22 supprimés en v47, Julien 03/12).
 - Colonne H1 (machine, par câble) : X62.11 RD, X62.12 OG, X62.13 GN, X62.14 COM.
 
 ## Freins SEW en mode Manu (05/11)

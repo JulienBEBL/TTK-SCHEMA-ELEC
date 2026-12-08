@@ -4,7 +4,7 @@
 
 ## État
 - Passation du chat schéma : `docs/PASSATION_2026-11-26_v45.md` ; chat d'implantation : `docs/PROMPT_IMPLANTATION_2026-11-26.md`.
-- Version : **v47** (`schema/generes/release/TTK_2026-12-08_v47.xrs`, 08/12 : H3 supprimé) ; dernier rapport `docs/RAPPORT_v47_2026-12-08.md`.
+- Version : **v48** (`schema/generes/release/TTK_2026-12-08_v48.xrs`, 08/12 : références de H2 / H4 ; v47 : H3 supprimé) ; dernier rapport `docs/RAPPORT_v47_2026-12-08.md` (v48 détaillée dans 06).
 - Attente : relecture de la v45 (QM1 / QM2 en GV2ME10, réglage 6,3 A). SEW : réponse écrite reçue et reportée (`docs/RAPPORT_SEW_2026-11-26.md`), pas de relance.
 - Piège (v43) : dans ce terminal, un heredoc bash passé à python transforme « \\ » en « \ » : pour un correctif qui contient des antislashs (« \u00b7 » de xrs_gen), écrire le script Python dans un fichier (outil Write).
 - Placement des numéros de fil (v42) : `centre_troncon` (milieu du plus long chemin, parties libres de `troncon_libre`) ; obstacles des symboles : `obstacles_symboles` / `dessin_symbole` ; débogage : `TTK_DBG=<numéro>` affiche les positions candidates.

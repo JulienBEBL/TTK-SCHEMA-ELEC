@@ -9,7 +9,7 @@ Assistant : lire d'abord `CLAUDE.md`, puis `memoire/` (README, 10, puis 01 à 09
 ## État actuel (26/11/2026)
 | | |
 |---|---|
-| Dernière version | **v47**, `schema/generes/release/TTK_2026-12-08_v47.xrs` (08/12 : voyant H3 et bornes X21.21 / X21.22 supprimés ; détail dans `memoire/06_EN_COURS.md`) |
+| Dernière version | **v48**, `schema/generes/release/TTK_2026-12-08_v48.xrs` (08/12 : références de H2 / H4 ; v47 : voyant H3 et bornes X21.21 / X21.22 supprimés ; détail dans `memoire/06_EN_COURS.md`) |
 | Contenu | 31 folios, 251 symboles, 702 fils, 93 renvois, 403 numéros de fil, 166 bornes ; boîte +BJM, plans de bornier f70-f73, liste des câbles f80, nomenclature f90-f92 générés par le script |
 | Contrôles | `sh outils/controles/tout.sh <essai.xrs> JJ/MM/AAAA` : tout à 0 (verifier : 0 erreur, 28 attentions connues) |
 | En attente | Relecture de la v45 par Julien dans WinRelais ; points ouverts : `memoire/05_POINTS_OUVERTS.md` |

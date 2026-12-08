@@ -112,4 +112,4 @@ Points ouverts : dans `release/…_v12_verification.md` (plus de page de garde).
 - 26/11 (**v16 indice F**, demande de Julien) : régénérée sans « à vérifier » (terre PT 4 6,2 mm et W9 / W10 en PT 2,5 confirmés). Bornes inchangées. Contrôle 0 / 0 / 0, aucun point ouvert. v15 dans `old/`.
 - 03/12 (**v17 indice G**, « Oui, intègre » de Julien) : page 4 porte gauche (S1, S4, H2, H4 ; H3 supprimé) et fond (14 presse-étoupes sur la plaque arrière, sous leurs groupes R5). Données `facade` / `fond` de `saisie.json`, relevé approximatif de Julien. Contrôle 0 / 0 / 0.
 - 08/12 (**v18 indice H**, demande de Julien) : schéma v47 (bornes du voyant H3 retirées de R4 ; armoire 34 PT 2,5) ; page 4 : porte vue de l'intérieur (face arrière, face de traçage, Julien 07/12), titre et note corrigés. Contrôle 0 / 0 / 0.
-- [?] H2 / H4 : la page 4 donne RS 763-7937 et Schneider XB4BVB4 (relevé du 03/12) ; Julien (08/12) : références « pas encore définies ». Schéma laissé « À définir ».
+- H2 / H4 : RS 763-7937 et Schneider XB4BVB4 confirmés par Julien le 08/12, reportés au schéma v48. Implantation v18 inchangée.

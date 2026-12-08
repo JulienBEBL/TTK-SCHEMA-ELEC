@@ -149,7 +149,7 @@ Détail : `docs/RAPPORT_v38_2026-11-24.md`.
 - Lisibilité dans WinRelais des f20, f31, f32, f41-f43, f50, f60-f64 : **dépassé**, retours v38 / v39 traités en v39 / v40.
 - f60 presque vide (CPU seule) : **réglé en v39** (tableau des entrées au f60).
 - Repères déjà posés en X60 / X62 / X63 : à refaire (X61 / X63 / X64).
-- Implantation à régénérer (boîte +BJM, X43, X61 / X63 / X64).
+- Implantation à régénérer (boîte +BJM, X43, X61 / X63 / X64) : **réglé** (v14 à v18).
 
 ## v37 (23/11) : à valider par Julien
 Détail : `docs/RAPPORT_v37_2026-11-23.md`.
@@ -175,7 +175,7 @@ Détail : `docs/RAPPORT_v37_2026-11-23.md`.
 - Identité git du PC Rimane : **réglé le 18/11**, `--local` JulienBEBL / julien@bebl.fr.
 - Python sur le PC Rimane : **réglé le 18/11** (3.15.2, contrôles identiques au PC de Julien).
 - Symboles CUSTOM sur le PC Rimane : **réglé le 18/11** (54 symboles installés).
-- Nomenclature : **réglé le 18/11**, option B (script), S1 / S2 sur une ligne, TR1 gardé (EXT). Restent à compléter : références H2, H3, H4, butées, +BJM (B7 réglé le 30/11, v46 : RS PRO 0350398).
+- Nomenclature : **réglé le 18/11**, option B (script), S1 / S2 sur une ligne, TR1 gardé (EXT). Restent à compléter : butées, +BJM (H2 / H4 réglés en v48, H3 supprimé ; B7 réglé le 30/11, v46 : RS PRO 0350398).
 - Valeurs du script absentes de la mémoire (source à retrouver) : QF1 10 kA, QS1 690 V, QF9 6 kA, T3 5 A et RS 122-2229, R1 / R2 08281718, U1 5,5 A, U3 6,0 A, M3 6 A - 8,5 Nm, EL 14 W, EV 19 W, S4 « Z000263594 ». (QF10 4,5 kA : source trouvée le 20/11, fiches distributeurs de l'A9P71602.) XD1 « limitée 1,5 kW » : **corrigé en v36** (« limitée à 2 A par -QF10 »).
 - Images : chemin absolu `C:\Users\Julien\…` dans `¤#Logo¤`, cassé sur le PC Rimane. **Réglé le 18/11** : chemin relatif, images visibles (Julien) ; v32 en relatif. **Réglé le 18/11** : la v33 réenregistrée garde le chemin relatif.
 - PTFIX 2X4 Phoenix 1028361 : 2 trous, 6 mm, 19 + 27 blocs (Julien 18/11). **Réglé le 18/11** : réserves non bornées, X50.13 reste une borne de terre vert/jaune ; 38 blocs dessinés.
@@ -203,7 +203,7 @@ Détail : `docs/RAPPORT_v42_2026-11-26.md`.
 - Rendu dans WinRelais : variateur élargi (f31 / f32) **validé par Julien (26/11)** ; thermocouple retourné (f64), gras et résumés des plans de bornier (résumé sous le cadre du repère en v43) : à relire sur la v43 [?].
 - `implantation/generateur/saisie.json` : folios et origines de W8 (f64), W11 (X43.1x, pas de X41.2x), W12 (X43.2x, f43 / f61 / f63), W14 (f43) d'avant la v37 ; le schéma les relit sur le dessin. **Corrigé le 26/11** (accord de Julien) dans `saisie.json`.
 - Haut des variateurs f31 / f32 : numéros sur une rangée juste au-dessus des broches (alignement v40), pas centrés (fils 24 V de 600) [H].
-- Nomenclature : références H2, H3, H4, bornes +BJM, butées : à vérifier [?] (B7 réglé le 30/11, v46 : RS PRO 0350398).
+- Nomenclature : bornes +BJM, butées : à vérifier [?] (H2 / H4 réglés en v48, H3 supprimé) (B7 réglé le 30/11, v46 : RS PRO 0350398).
 
 ## v43 (26/11)
 - W9 / W10 : n° 4 sur le brin V/J **non voulu** (Julien 26/11) : retiré, **fait en v44**.
@@ -216,7 +216,7 @@ Détail : `docs/RAPPORT_SEW_2026-11-26.md`.
 - Vitesse sans codeur (VFC^PLUS) : écart typique 0,2 × glissement nominal. Plaque : 1450 tr/min (Julien 26/11) : **0,94 tr/min par axe en sortie, 1,89 tr/min entre les 2 axes au pire** (≤ 2, marge 0,11). Écart typique, pas un maximum : à mesurer au banc [?].
 - QM1 / QM2 : **réglé le 26/11** : GV2ME10 montés (Julien), vérifiés sur la fiche Schneider, **réglage 6,3 A**, dessinés en v45. Reste : appel du variateur à la mise sous tension (Im 91 A, très probablement OK) à voir au 1er essai ; déclassement côte à côte non trouvé sur la fiche [?].
 - Sans réponse : dispersion entre 2 ensembles, échauffement, tension réseau, appel réseau, paramètre TF / réaction / réarmement. **Julien 26/11 : pas de relance de SEW** (« on reste tel quel ») ; à voir au banc.
-- **H3 supprimé** (Julien 03/12) : **fait en v47 (08/12)** : voyant, bornes X21.21 / X21.22 et fils retirés ; `saisie.json` suit ; R4 garde la place libre. Dossier d'implantation pas régénéré.
+- **H3 supprimé** (Julien 03/12) : **fait en v47 (08/12)** : voyant, bornes X21.21 / X21.22 et fils retirés ; `saisie.json` suit ; R4 garde la place libre. Implantation v18 régénérée (08/12).
 - Porte et fond (implantation v17, 03/12) : largeur de porte ≈ 450 contre ≈ 600 attendu, côté des charnières, bande percable de la plaque arrière, hauteur libre sous GH5 : à mesurer [?].
 
 ## Boucle Y1-Y2 de KA1 : contacts et couleur (question de Julien, 08/12)

@@ -576,3 +576,9 @@ Une entrée par échange : date, sujet, décisions [D], points ouverts [?], remi
 - Julien : 1 H2 / H4 pas encore définis ; 2 oui, 24VELEC violet ; 3 oui, corriger la légende et régénérer ; 4 le symbole pas-à-pas existe (créé par lui). « Mets à jour encore le schéma si besoin, et aussi le schéma d'implantation. »
 - Fait : schéma : rien à changer (couleur réelle non dessinée ; H2 / H4 laissés « À définir ») ; symbole copié dans le dépôt (contrôle CUSTOM à 0). Implantation v18 indice H (H3 retiré de R4, page 4 vue de l'intérieur), contrôle 0 / 0 / 0, pages 2 et 4 relues.
 - Signalé : la page 4 donne déjà H2 = RS 763-7937 et H4 = XB4BVB4 (relevé du 03/12), alors que Julien dit « pas encore définis ».
+
+## 08/12/2026 : H2 / H4, v48, contrôle de la mémoire, push
+- Julien : « H2 H4, oui c'est ça comme réf normalement » ; « mets à jour, check mémoire, lint et pousse ».
+- Fait : v48 : H2 = RS PRO 763-7937 (f12), H4 = Schneider XB4BVB4 (f63) ; diff avec la v47 : seulement ces champs, la référence constructeur et la nomenclature ; tous contrôles à 0 (tout.sh) ; v47 dans old/. Implantation v18 inchangée (références déjà en page 4).
+- Contrôle de la mémoire : chemins cités vérifiés (6 anciennes releases pointées vers old/ dans 06), X60.41-42 -> X61.41-42 (03), H4 au f63 (02), points H2 / H4 et implantation fermés (05, 08), versions à jour (README, CLAUDE.md, 10).
+- Julien a demandé le push : fait (commits v47 / implantation v18 / v48).
