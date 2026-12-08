@@ -559,3 +559,9 @@ Une entrée par échange : date, sujet, décisions [D], points ouverts [?], remi
 - Julien (dépôt TTK-AUTOMATISME) : perçages de porte et presse-étoupes du bas ; H3 supprimé ; relevé des cotes ; « Oui, intègre ».
 - Fait : page 4 du dossier (porte gauche, fond, 14 presse-étoupes), v17 indice G, contrôle 0 / 0 / 0. Commit local, push sur accord.
 - Julien : « Oui, pousse » (v17). Fait : poussé sur `main`.
+
+## 08/12/2026 : release à jour ? boucle Y1-Y2 (contacts, couleur)
+- Julien : relire toute la mémoire (schéma et automate) ; la dernière release est-elle à jour ? fils 4003, 4031, 4041… de la boucle Y1-Y2 : sur NO ou NC ? orange 1,5 mm² pour les distinguer ?
+- Fait : mémoire relue (les deux dépôts). Release v46 **pas à jour** : H3 (voyant 24VELEC, X21.21 / X21.22, son fil) supprimé le 03/12, encore dessiné ; H2 / H4 sans référence (« À définir ») ; légende de la page 4 de l'implantation (« vue de face » au lieu de face arrière, Julien 07/12). Le reste de la v46 est juste (non réenregistrée par WinRelais).
+- Boucle (f40, v46, lue par calcul) : Y1 -4003- KM1 21-22 -4021- KM2 -4031- KF1 -4041- KF2 -4051- KA2 -4061- X40.11 - S4 3-4 -4071- X40.12 - Y2. Réponse : **NF 21-22** (contact miroir du LC1D09BD, R-22) ; le 13-14 (NO) sert aux retours automate (KM1, KM2, KA2).
+- Couleur : contestée une fois : orange = circuits exceptés (IEC 60204-1 13.2.4), « pas d'orange » décidé le 02/11 et le 20/11 ; orange en stock seulement en 1 mm² (stock du 20/11). Proposé : violet ou blanc 1 mm² (en stock). Décision de Julien attendue.

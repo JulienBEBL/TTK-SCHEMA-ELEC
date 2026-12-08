@@ -218,3 +218,7 @@ Détail : `docs/RAPPORT_SEW_2026-11-26.md`.
 - Sans réponse : dispersion entre 2 ensembles, échauffement, tension réseau, appel réseau, paramètre TF / réaction / réarmement. **Julien 26/11 : pas de relance de SEW** (« on reste tel quel ») ; à voir au banc.
 - **H3 supprimé** (Julien 03/12) : retirer le voyant H3, ses bornes X21.21 / X21.22 et son fil à la prochaine version du schéma ; R4 garde la place libre.
 - Porte et fond (implantation v17, 03/12) : largeur de porte ≈ 450 contre ≈ 600 attendu, côté des charnières, bande percable de la plaque arrière, hauteur libre sous GH5 : à mesurer [?].
+
+## Boucle Y1-Y2 de KA1 : contacts et couleur (question de Julien, 08/12)
+- Contacts : **NF 21-22 (miroirs)** de KM1, KM2, KF1, KF2, KA2, puis S4 ; fils 4003, 4021, 4031, 4041, 4051, 4061, 4071 (f40, v46) [C].
+- Couleur : Julien propose orange 1,5 mm² pour distinguer la boucle [?]. Contesté une fois le 08/12 : orange = circuits exceptés (04, « pas d'orange ») ; orange en stock en 1 mm² seulement (09). Alternative : violet ou blanc 1 mm². Courant de la boucle : entrée du relais, quelques mA [H] : 1 mm² suffit.

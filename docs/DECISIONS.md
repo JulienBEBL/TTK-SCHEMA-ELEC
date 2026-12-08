@@ -688,3 +688,8 @@ Statut : [D] décision de Julien · [C] confirmé · [H] hypothèse · [?] ouver
 - [D] Placement validé (« Oui, intègre ») : 14 presse-étoupes en une rangée sur la plaque arrière, chacun sous son groupe R5 ; W13 et PN4 à gauche (goulotte verticale gauche). Tailles et plaque centrée : [H].
 - [?] Largeur de porte 450 contre ≈ 600 attendu (1200 à 2 portes) ; côté des charnières ; bande percable de la plaque 1 ; hauteur libre sous GH5.
 - [?] Schéma : H3, ses bornes X21.21 / X21.22 et son fil à retirer à la prochaine version (pas fait en v46).
+
+## 08/12/2026 : boucle Y1-Y2, contacts et couleur
+- [C] Boucle Y1-Y2 de KA1 (f40, v46) : fils 4003, 4021, 4031, 4041, 4051, 4061, 4071 sur les **NF 21-22** (contacts miroirs) de KM1, KM2, KF1, KF2, KA2, puis S4 (NO) ; rappel de R-22 et du [D] du 02/11.
+- [?] Couleur des fils de la boucle : Julien propose orange 1,5 mm². Contesté une fois (orange = circuits exceptés, déjà écarté le 02/11 et le 20/11 ; orange en stock seulement en 1 mm²). Alternative proposée : violet ou blanc 1 mm². Décision de Julien attendue.
+- [C] Release v46 pas à jour : H3 à retirer (Julien 03/12), H2 / H4 sans référence, légende de la page 4 de l'implantation à corriger (Julien 07/12).

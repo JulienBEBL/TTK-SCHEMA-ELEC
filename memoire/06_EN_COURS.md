@@ -5,6 +5,7 @@
 - B7 (f64) : champ 3 « RS PRO 0350398 » (avant « Type K (réf. à définir) »), caractéristique « Type K » (affichée au f64), référence constructeur RS PRO / 0350398. Raccordement, voie AI0 de K3, câble W8 et bornes X64 inchangés.
 - Nomenclature : `B7;64;Thermocouple tête;RS PRO 0350398;Type K;RS PRO;0350398`.
 - Suite : relecture de la v46 ; inchangé pour le reste (v45 ci-dessous).
+- **08/12 : la v46 n'est plus à jour** : H3 (voyant 24VELEC), ses bornes X21.21 / X21.22 et son fil à retirer (Julien 03/12) ; références de H2 / H4 « À définir » ; légende de la page 4 de l'implantation à corriger (face arrière de la porte, Julien 07/12). Prochaine version (v47) sur GO de Julien. Question ouverte : couleur des fils de la boucle Y1-Y2 (05).
 
 ## Version précédente : v45 (26/11/2026, PC PERSO JULIEN)
 `schema/generes/release/TTK_2026-11-26_v45.xrs` : comme la v44, QM1 / QM2 en GV2ME10 (réglage 6,3 A). Tous contrôles à 0. v44 dans old/ (non réenregistrée).
