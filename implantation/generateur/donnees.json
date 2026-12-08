@@ -1,5 +1,5 @@
 {
- "source": "schema/generes/release/TTK_2026-11-30_v46.xrs",
+ "source": "schema/generes/release/TTK_2026-12-08_v47.xrs",
  "folios": {
   "0": "01",
   "1": "02",
@@ -3383,12 +3383,8 @@
     },
     {
      "broche": "12",
-     "raccords": [
-      "X21.21:1"
-     ],
-     "numeros": [
-      "1241"
-     ]
+     "raccords": [],
+     "numeros": []
     }
    ],
    "type": "PTFIX"
@@ -3479,12 +3475,8 @@
     },
     {
      "broche": "8",
-     "raccords": [
-      "X21.22:2"
-     ],
-     "numeros": [
-      "1230"
-     ]
+     "raccords": [],
+     "numeros": []
     },
     {
      "broche": "9",
@@ -3702,76 +3694,6 @@
     }
    ],
    "type": "PTFIX"
-  },
-  "X21.21": {
-   "repere": "X21.21",
-   "folio": "21",
-   "symbole": "borne 4 mm",
-   "reference": "",
-   "fonction": "Voyant -H3 (porte)",
-   "cotes": [
-    {
-     "broche": "1",
-     "raccords": [
-      "X21.11:12"
-     ],
-     "numeros": [
-      "1241"
-     ]
-    },
-    {
-     "broche": "2",
-     "raccords": [
-      "H3:X1"
-     ],
-     "numeros": [
-      "1241"
-     ]
-    }
-   ],
-   "type": "borne",
-   "cote_armoire": [
-    "X21.11:12"
-   ],
-   "cote_exterieur": [
-    "H3:X1"
-   ],
-   "numero_fil": "1241"
-  },
-  "X21.22": {
-   "repere": "X21.22",
-   "folio": "21",
-   "symbole": "borne 4 mm",
-   "reference": "",
-   "fonction": "Voyant -H3 (porte)",
-   "cotes": [
-    {
-     "broche": "1",
-     "raccords": [
-      "H3:X2"
-     ],
-     "numeros": [
-      "1230"
-     ]
-    },
-    {
-     "broche": "2",
-     "raccords": [
-      "X21.12:8"
-     ],
-     "numeros": [
-      "1230"
-     ]
-    }
-   ],
-   "type": "borne",
-   "cote_armoire": [
-    "X21.12:8"
-   ],
-   "cote_exterieur": [
-    "H3:X2"
-   ],
-   "numero_fil": "1230"
   },
   "X31.11": {
    "repere": "X31.11",
@@ -6989,10 +6911,6 @@
    "designation": "Voyant porte : armoire",
    "reference": ""
   },
-  "H3": {
-   "designation": "Voyant porte :",
-   "reference": ""
-  },
   "H4": {
    "designation": "Voyant porte :",
    "reference": ""
@@ -7171,9 +7089,9 @@
   "document": {
    "titre": "Armoire +A1 : implantation et borniers",
    "machine": "Machine de tressage TTK, n° 001-EU",
-   "indice": "G",
-   "version": "v17",
-   "date": "03/12/2026",
+   "indice": "H",
+   "version": "v18",
+   "date": "08/12/2026",
    "auteur": "THRO.J",
    "societe": "BEBL",
    "revisions": [
@@ -7211,6 +7129,11 @@
      "G",
      "03/12/2026",
      "Page 4 ajoutée : porte gauche (S1, S4, H2, H4 ; H3 supprimé, Julien 03/12) et fond de l'armoire (14 presse-étoupes sur la plaque arrière, alignés sous le rail R5). Cotes relevées par Julien le 03/12 (approximatives)."
+    ],
+    [
+     "H",
+     "08/12/2026",
+     "Schéma v47 : voyant H3 et ses 2 bornes retirés du rail R4. Page 4 : porte vue de l'intérieur (face arrière, face de traçage, Julien 07/12)."
     ]
    ]
   },
@@ -8124,14 +8047,6 @@
       "bornes": [
        "X40.11",
        "X40.12"
-      ]
-     },
-     {
-      "cable": "porte",
-      "fonction": "Voyant H3",
-      "bornes": [
-       "X21.21",
-       "X21.22"
       ]
      },
      {
@@ -9098,7 +9013,7 @@
     ]
    ],
    "percage": 22.5,
-   "supprime": "H3 (voyant « 24VELEC présent ») supprimé par Julien le 03/12 : redondant (sans 24VELEC, IHM et CPU sont éteintes). Ses bornes X21.21 / X21.22 et le voyant sont encore au schéma : à retirer à la prochaine version du schéma."
+   "supprime": "H3 (voyant « 24VELEC présent ») supprimé par Julien le 03/12 : redondant (sans 24VELEC, IHM et CPU sont éteintes). Voyant, ses 2 bornes de porte et ses fils retirés du schéma en v47 (08/12)."
   },
   "fond": {
    "_note": "Relevé Julien 03/12 : surface utile 900 x 300 mm, 4 plaques pleines de 90 cm sur la profondeur (≈ 90-100 mm de large, chevauchées). Presse-étoupes : tous en stock (Julien 03/12). Tailles [H] à contrôler avec les presse-étoupes réels et le diamètre des câbles.",

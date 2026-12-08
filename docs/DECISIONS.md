@@ -698,3 +698,9 @@ Statut : [D] décision de Julien · [C] confirmé · [H] hypothèse · [?] ouver
 - [D] Julien : fils de la boucle Y1-Y2 de KA1 (4003 à 4071) en **rouge 1,5 mm²**. Fil réel 24 V : violet et gris (Julien) ; [?] 24VELEC violet (24VSEC gris depuis le 20/11), à confirmer.
 - [C] v47 : H3 (Julien 03/12), bornes X21.21 / X21.22 et fils retirés ; `saisie.json` suit ; contrôles 0 / 0 / 0.
 - [?] Symbole `Moteur_pas-a-pas_bipolaire_generique.xsy` dans la librairie du PC (01/12), absent du dépôt, non utilisé.
+
+## 08/12/2026 : réponses de Julien, implantation v18
+- [D] 24VELEC en violet, 24VSEC en gris (fil réel).
+- [?] H2 / H4 : références pas encore définies (Julien) ; la page 4 de l'implantation (relevé du 03/12) cite RS 763-7937 et Schneider XB4BVB4 : à lever.
+- [C] Symbole `Moteur_pas-a-pas_bipolaire_generique.xsy` créé par Julien (01/12) : copié dans le dépôt, non utilisé par le script.
+- [C] Implantation v18 indice H : H3 retiré de R4 ; page 4 vue de l'intérieur (face de traçage, Julien 07/12) ; contrôle 0 / 0 / 0.

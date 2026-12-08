@@ -199,3 +199,10 @@ Fichiers : `release/TTK_implantation_2026-12-03_v17.pdf` (4 pages A3) + `_verifi
 - `saisie.json` : `facade`, `fond` ; `hors_plaque` porte sans H3. `generer.py` : `positions_pe()` (x = milieu des groupes R5 du câble moins 100 mm, entraxe ≥ corps + 10 mm), `page_porte_fond()`. `svg.py` : `cercle()`.
 - Contrôle : 0 / 0 / 0 (schéma v46).
 - Hypothèses [H] : plaque 1100 centrée sur le fond 900 ; tailles M16 / M20 / M25 ; corps 22 / 27 / 33 mm ; 4 plaques de 75 mm visibles.
+
+## v18 (indice H) — 08/12/2026 (schéma v47), PC PERSO JULIEN
+Fichiers : `release/TTK_implantation_2026-12-08_v18.pdf` (4 pages A3) + `_verification.md` ; v17 dans `old/`.
+- Demande de Julien (08/12) : mettre à jour le schéma d'implantation.
+- Page 2 : rail R4 sans les bornes du voyant H3 (supprimé au schéma v47). Armoire : 34 PT 2,5 (36 avant).
+- Page 4 : porte vue de l'intérieur (face arrière, face de traçage, Julien 07/12) ; vue de l'extérieur, appareils en miroir. Titre du détail et note corrigés (`generer.py`).
+- Contrôle : 0 / 0 / 0 (schéma v47) ; pages 2 et 4 relues.

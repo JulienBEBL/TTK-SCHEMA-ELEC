@@ -571,3 +571,8 @@ Une entrée par échange : date, sujet, décisions [D], points ouverts [?], remi
 - Réponse : rouge OK (rouge = commande en alternatif dans la norme, aucune sur TTK ; 1,5 mm² rouge en stock). Signalé : la mémoire disait 24VELEC rouge (20/11) ; quel 24 V est violet à confirmer.
 - Fait : v47 (H3, X21.21 / X21.22 et fils retirés), `saisie.json` suit ; contrôles à 0 ; v46 dans old/ ; rapport `docs/RAPPORT_v47_2026-12-08.md` ; mémoire (02, 03, 04, 05, 06, 10, README), README, CLAUDE.md. Écart CUSTOM signalé (symbole pas-à-pas du 01/12 hors dépôt).
 - Julien : « Oui, pousse » (v47). Fait : poussé sur `main`.
+
+## 08/12/2026 : réponses de Julien, implantation v18
+- Julien : 1 H2 / H4 pas encore définis ; 2 oui, 24VELEC violet ; 3 oui, corriger la légende et régénérer ; 4 le symbole pas-à-pas existe (créé par lui). « Mets à jour encore le schéma si besoin, et aussi le schéma d'implantation. »
+- Fait : schéma : rien à changer (couleur réelle non dessinée ; H2 / H4 laissés « À définir ») ; symbole copié dans le dépôt (contrôle CUSTOM à 0). Implantation v18 indice H (H3 retiré de R4, page 4 vue de l'intérieur), contrôle 0 / 0 / 0, pages 2 et 4 relues.
+- Signalé : la page 4 donne déjà H2 = RS 763-7937 et H4 = XB4BVB4 (relevé du 03/12), alors que Julien dit « pas encore définis ».

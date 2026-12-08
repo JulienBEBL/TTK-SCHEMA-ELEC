@@ -606,7 +606,7 @@ def page_porte_fond():
     ox, oy = 16, 30
     lz, hz = FA["zone_utile"]
     hv = 450
-    p.text(ox, 25, "Haut de la zone utile de la porte, face avant (1:3,5)", 2.6, gras=True, maxw=125)
+    p.text(ox, 25, "Haut de la zone utile de la porte, face arrière (intérieure, face de traçage) (1:3,5)", 2.6, gras=True, maxw=125)
     p.text(ox + lz * s / 2, 28.6, f"{lz} mm utiles", 2.0, ancre="middle", maxw=30)
     p.poly([(ox, oy + hv * s), (ox, oy), (ox + lz * s, oy), (ox + lz * s, oy + hv * s)], sw=0.4)
     p.line(ox, oy + hv * s, ox + lz * s, oy + hv * s, sw=0.3, dash="1.5,1")
@@ -681,7 +681,7 @@ def page_porte_fond():
         y += 4
         for (xc, _, w), v in zip(cols, (rep, des, ref, str(x), str(yy))):
             p.text(xc, y, v, 2.0, maxw=w)
-    y = p.bloc(x0, y + 5, "x / y en mm depuis le coin haut gauche de la zone utile, porte vue de face. " + FA["supprime"],
+    y = p.bloc(x0, y + 5, "x / y en mm depuis le coin haut gauche de la zone utile, porte vue de l'intérieur (face arrière, face de traçage, Julien 07/12) ; vue de l'extérieur, les appareils sont en miroir. " + FA["supprime"],
                2.1, maxw=155) + 3
     p.text(x0, y, "Fond : presse-étoupes (plaque 1, de gauche à droite)", 2.8, gras=True, maxw=155)
     cols = [(x0, "Câble", 10), (x0 + 11, "Taille", 10), (x0 + 22, "Type", 18), (x0 + 41, "x fond", 12),

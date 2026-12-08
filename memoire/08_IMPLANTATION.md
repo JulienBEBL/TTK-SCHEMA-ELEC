@@ -1,6 +1,6 @@
 # 08 · Dossier d'implantation +A1 (généré)
 
-Créé le 17/11/2026. Version actuelle : **v17, indice G** (03/12, schéma v46, PC PERSO JULIEN), **4 pages** (plaque, borniers R3-R5, boîte +BJM-X1, porte gauche et fond), en attente des retours de Julien. v13 et avant dans `old/`.
+Créé le 17/11/2026. Version actuelle : **v18, indice H** (08/12, schéma v47, PC PERSO JULIEN), **4 pages** (plaque, borniers R3-R5, boîte +BJM-X1, porte gauche et fond) : H3 retiré de R4, porte vue de l'intérieur (face de traçage). v17 dans `old/`. v13 et avant dans `old/`.
 
 ## Demande de Julien (18/11) [D]
 - **2 pages seulement** : plan de la plaque, détail des borniers (bornes élargies, groupes par câble / fonction). **26/11 : 3e page gardée** (bornier de la boîte +BJM-X1, Julien) : le dossier fait 3 pages. Générateur gardé, **draw.io abandonné**.
@@ -111,3 +111,5 @@ Points ouverts : dans `release/…_v12_verification.md` (plus de page de garde).
 - 26/11 : Julien confirme : pas-à-pas W9 / W10 en PT 2,5 dans la boîte ; borne de terre PT 4 = 6,2 mm. Plus de point ouvert sur l'implantation. Le PDF v15 garde la mention « à vérifier » (page 3) : elle disparaîtra à la prochaine version (générateur déjà corrigé).
 - 26/11 (**v16 indice F**, demande de Julien) : régénérée sans « à vérifier » (terre PT 4 6,2 mm et W9 / W10 en PT 2,5 confirmés). Bornes inchangées. Contrôle 0 / 0 / 0, aucun point ouvert. v15 dans `old/`.
 - 03/12 (**v17 indice G**, « Oui, intègre » de Julien) : page 4 porte gauche (S1, S4, H2, H4 ; H3 supprimé) et fond (14 presse-étoupes sur la plaque arrière, sous leurs groupes R5). Données `facade` / `fond` de `saisie.json`, relevé approximatif de Julien. Contrôle 0 / 0 / 0.
+- 08/12 (**v18 indice H**, demande de Julien) : schéma v47 (bornes du voyant H3 retirées de R4 ; armoire 34 PT 2,5) ; page 4 : porte vue de l'intérieur (face arrière, face de traçage, Julien 07/12), titre et note corrigés. Contrôle 0 / 0 / 0.
+- [?] H2 / H4 : la page 4 donne RS 763-7937 et Schneider XB4BVB4 (relevé du 03/12) ; Julien (08/12) : références « pas encore définies ». Schéma laissé « À définir ».

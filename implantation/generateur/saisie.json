@@ -3,9 +3,9 @@
  "document": {
   "titre": "Armoire +A1 : implantation et borniers",
   "machine": "Machine de tressage TTK, n° 001-EU",
-  "indice": "G",
-  "version": "v17",
-  "date": "03/12/2026",
+  "indice": "H",
+  "version": "v18",
+  "date": "08/12/2026",
   "auteur": "THRO.J",
   "societe": "BEBL",
   "revisions": [
@@ -43,6 +43,11 @@
     "G",
     "03/12/2026",
     "Page 4 ajoutée : porte gauche (S1, S4, H2, H4 ; H3 supprimé, Julien 03/12) et fond de l'armoire (14 presse-étoupes sur la plaque arrière, alignés sous le rail R5). Cotes relevées par Julien le 03/12 (approximatives)."
+   ],
+   [
+    "H",
+    "08/12/2026",
+    "Schéma v47 : voyant H3 et ses 2 bornes retirés du rail R4. Page 4 : porte vue de l'intérieur (face arrière, face de traçage, Julien 07/12)."
    ]
   ]
  },
@@ -1922,7 +1927,7 @@
    ]
   ],
   "percage": 22.5,
-  "supprime": "H3 (voyant « 24VELEC présent ») supprimé par Julien le 03/12 : redondant (sans 24VELEC, IHM et CPU sont éteintes). Voyant, bornes X21.21 / X21.22 et fils retirés du schéma en v47 (08/12)."
+  "supprime": "H3 (voyant « 24VELEC présent ») supprimé par Julien le 03/12 : redondant (sans 24VELEC, IHM et CPU sont éteintes). Voyant, ses 2 bornes de porte et ses fils retirés du schéma en v47 (08/12)."
  },
  "fond": {
   "_note": "Relevé Julien 03/12 : surface utile 900 x 300 mm, 4 plaques pleines de 90 cm sur la profondeur (≈ 90-100 mm de large, chevauchées). Presse-étoupes : tous en stock (Julien 03/12). Tailles [H] à contrôler avec les presse-étoupes réels et le diamètre des câbles.",

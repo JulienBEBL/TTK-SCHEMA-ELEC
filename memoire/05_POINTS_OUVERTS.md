@@ -221,4 +221,4 @@ Détail : `docs/RAPPORT_SEW_2026-11-26.md`.
 
 ## Boucle Y1-Y2 de KA1 : contacts et couleur (question de Julien, 08/12)
 - Contacts : **NF 21-22 (miroirs)** de KM1, KM2, KF1, KF2, KA2, puis S4 ; fils 4003, 4021, 4031, 4041, 4051, 4061, 4071 (f40, v46) [C].
-- Couleur : orange contesté le 08/12 (circuits exceptés, pas en stock en 1,5). **Réglé le 08/12 : rouge 1,5 mm²** (Julien ; rouge libre, 24 V en violet et gris). Reste [?] : quel 24 V est violet (24VELEC d'après le 20/11).
+- Couleur : orange contesté le 08/12 (circuits exceptés, pas en stock en 1,5). **Réglé le 08/12 : rouge 1,5 mm²** (Julien ; rouge libre, 24 V en violet et gris). 24VELEC violet, 24VSEC gris (confirmé le 08/12).

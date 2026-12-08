@@ -5,7 +5,8 @@
 - f21 : H3, bornes X21.21 / X21.22 et leurs 4 fils retirés ; les 4 blocs X21 recentrés (1600 plus bas). Plans de bornier, f03 (porte : « -H2 / -H4 »), nomenclature (ligne H3 en moins) suivent.
 - `implantation/generateur/saisie.json` : groupe « Voyant H3 » retiré (sinon le contrôle des bornes signale X21.21 / X21.22) ; dossier d'implantation pas régénéré.
 - Fils de la boucle Y1-Y2 : rouge 1,5 mm² (Julien 08/12) ; rien au schéma (couleur du type de fil inchangée, règle de 04).
-- Restent : références de H2 / H4 (« À définir ») ; légende de la page 4 de l'implantation (face arrière de la porte, Julien 07/12).
+- 08/12 : implantation **v18 indice H** (H3 retiré de R4, page 4 vue de l'intérieur) ; symbole `Moteur_pas-a-pas_bipolaire_generique.xsy` (librairie du PC, 01/12, créé par Julien) copié dans le dépôt (CUSTOM 0 écart).
+- Reste : références de H2 / H4 « pas encore définies » (Julien 08/12) ; la page 4 de l'implantation cite RS 763-7937 / XB4BVB4 (relevé du 03/12) : incohérence à lever [?].
 
 ## Version précédente : v46 (30/11/2026, PC PERSO JULIEN)
 `schema/generes/release/TTK_2026-11-30_v46.xrs` : comme la v45, sauf B7 (demande S17 du dépôt TTK-AUTOMATISME, décision de Julien du 26/11). Tous contrôles à 0 (verifier : 0 erreur, 28 attentions connues ; chevauchements 0). v45 dans old/ (non réenregistrée par WinRelais).
