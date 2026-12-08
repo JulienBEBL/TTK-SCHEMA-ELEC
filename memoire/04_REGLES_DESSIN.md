@@ -14,7 +14,7 @@ Le script garde les **anciens numéros en interne** (clés de `F`, textes « fNN
 | 12 | 13 + 30 | 230 V alimentations : QF4 / QF5 → T1 / T2, QF6 → T3 48 V, H2, PELV |
 | 13 | 14 | 230 V services : QF7 à QF10, prise XD1, EL1 / EL2, EV1 / EV2 |
 | 20 | 32 | 48 V : 4 arrivées de T3, KA2 (2 pôles), drivers, bornier, moteurs pas-à-pas |
-| 21 | 31 | distribution 24 V : X21.11 à X21.13, voyant H3 |
+| 21 | 31 | distribution 24 V : X21.11 à X21.14 (H3 supprimé en v47) |
 | 30 | 54 | switch PROFINET |
 | 31, 32 | 20, 21 | variateurs U1, U2, bornier, moteurs M1, M2 |
 | 40, 41, 42, 43 | 40, 41, 42, 43 | sécurité : relais KA1, entrées (AU -S1 / -S2), sorties, capots -B1 / -B2 et shunts -S3 (f43 créé en v37) |
@@ -49,7 +49,7 @@ Le sommaire (f02) est généré à partir de cette liste : Julien veut qu'il soi
 | Thermocouple type K | vert (+) / blanc (-) (IEC 60584-3) | `TC` (vert) |
 | PROFINET | câble vert | `PN` (vert) |
 
-**Fil réel 24 V, choix de Julien du 20/11 (stock)** : 24VELEC **rouge 1,5 mm²**, 24VSEC **gris** (2,5 mm² de T1 à X21.13, 1 mm² en départ), 0 V **bleu** (clair ou foncé inconnu ; écart à la norme si clair, signalé une fois). Comme les blocs X21. Pas d'orange. Phases 1,5 mm² : 2,5 mm² noir accepté en attendant une bobine 1,5 noir. **48 V (T3 -> KA2 -> U3 / U4, + et -) : noir 2,5 mm²** [D 25/11], repéré par les numéros 1251 / 2001 / 2011 / 1250. Le type dans le script (couleur affichée) ne change pas.
+**Fil réel 24 V, choix de Julien du 20/11 (stock), changé le 08/12** : Julien (08/12) : « mon 24VSEC et 24VELEC sont en violet et gris » (24VSEC gris d'après le 20/11, donc 24VELEC violet [?] à confirmer) ; **boucle Y1-Y2 de KA1 (fils 4003 à 4071) en rouge 1,5 mm²** [D 08/12] (rouge libéré ; rouge = commande en alternatif dans la norme, aucune sur TTK : pas de confusion). Avant le 08/12 : 24VELEC **rouge 1,5 mm²**, 24VSEC **gris** (2,5 mm² de T1 à X21.13, 1 mm² en départ), 0 V **bleu** (clair ou foncé inconnu ; écart à la norme si clair, signalé une fois). Comme les blocs X21. Pas d'orange. Phases 1,5 mm² : 2,5 mm² noir accepté en attendant une bobine 1,5 noir. **48 V (T3 -> KA2 -> U3 / U4, + et -) : noir 2,5 mm²** [D 25/11], repéré par les numéros 1251 / 2001 / 2011 / 1250. Le type dans le script (couleur affichée) ne change pas.
 
 Orange = circuits exceptés (encore sous tension QS1 ouvert) : **aucun sur TTK**, donc plus d'orange (avant v13 : 48 V, résistance, thermocouple en orange). Rouge = commande en alternatif : aucune.
 
@@ -186,7 +186,7 @@ Méthode prévue (script) : potentiels calculés à partir des fils générés (
 ## Numérotation f20, f21, f30 et câbles PROFINET (13/11, v27)
 - f20 : KA2 pôle 1-2 → U3 +48 V **2001**, pôle 3-4 → U4 **2011** ; U3 → X20.11-14 → M3 **2021-2024**, U4 → M4 **2031-2034** (A+ 1, A- 2, B+ 3, B- 4) ; +48 V avant KA2 1251, 0 V 48 1250 ; PUL- / DIR- / ENA- au 0 V commun 1230.
 - Sorties CPU vers les drivers (nées au f61, numérotées dès la v27 parce qu'elles passent au f20) : Q0.0 **6101** (PUL U3), Q0.1 6102 (DIR U3), Q0.2 6103 (PUL U4), Q0.3 6104 (DIR U4), Q0.4 6105 (ENA U3), Q0.5 6106 (ENA U4). À garder quand le f61 sera numéroté.
-- f21 : 24VELEC 1241 (X21.11, H3 via X21.21), 24VSEC 1231 (X21.13), 0 V commun 1230 (X21.12, H3 via X21.22).
+- f21 : 24VELEC 1241 (X21.11), 24VSEC 1231 (X21.13), 0 V commun 1230 (X21.12) ; H3 et X21.21 / X21.22 supprimés en v47.
 - f30 : switch K4 V1+ 1241, V1- 1230.
 - **Câbles PROFINET : repères PN1 à PN4** (pas de numéro FFNN, Julien 13/11) : PN1 CPU K1 → switch K4 (P1), PN2 K4 P2 → U1, PN3 K4 P3 → U2, PN4 K4 P4 → IHM P1. Écrits sur chaque tronçon PROFINET, sur tous les folios (table `CABLES_PN`).
 - Les 2 bornes +V (et -V) d'une alimentation T1 à T3 sont reliées en interne : même potentiel, même numéro.
@@ -235,12 +235,12 @@ Détail et contexte : `memoire/revues/2026-11-20_krizox_v36_demandes.md`.
 - **Appareils hors armoire** : cadre pointillé avec la localisation (+M, +P1) ; bornes de la boîte dans leur propre cadre « +BJM » (D09). Localisations gardées : +A1, +P1, +M, +BJM, affichées partout (D10).
 - **Boîte +BJM dessinée** (revient sur le 18/11) : tous les câbles sortants y passent, W11 compris ; boîte → appareils en fils simples, numéros et sections proposés par l'assistant selon la fonction (D08).
 - **Câbles W11, W12, W14** dessinés sur les folios fonctionnels, n° de conducteur sur chaque brin ; toute liaison armoire ↔ extérieur passe par une borne (D12).
-- **f21** : plus de barres 24VELEC / 0 V en haut (seule exception à la règle 14) ; 4 blocs alignés, sans images sauf place ; H3 sur ses propres départs ; départs 24VELEC / 0 V vers le f30 par renvois (D13, D14).
+- **f21** : plus de barres 24VELEC / 0 V en haut (seule exception à la règle 14) ; 4 blocs alignés, sans images sauf place ; H3 supprimé en v47 ; départs 24VELEC / 0 V vers le f30 par renvois (D13, D14).
 - **Réserves** : une seule accolade « Réserve » par suite de broches libres consécutives (D21).
 - **Renvois du haut** d'un folio : à l'horizontale, alignés comme les barres (D19).
 - **Synoptique f03** : par lieu (réseau client, +A1, +P1, +BJM, +M), câbles entre les cadres (D18).
 - **Plans de bornier** : f70 gardé ; f71 remplacé par des plans de bornier horizontaux (style SEE Electrical, exemples dans `memoire/revues/2026-11-20_krizox_v36_exemples_bornier/`), f72… si besoin ; textes « -KA1:14 (f40) » + n° de fil, format provisoire (D24).
-- Bornes de porte (S1, S4, H2, H3, H4), de l'éclairage et des ventilateurs : **gardées** (D04, D05, D23).
+- Bornes de porte (S1, S4, H2, H4 ; H3 supprimé en v47), de l'éclairage et des ventilateurs : **gardées** (D04, D05, D23).
 
 ## Réalisé en v37 (23/11) : détails de dessin
 - Boîte +BJM : bornes X1.1 à X1.69 (`bjm()` / `BJM_ORDRE` du script), repère à côté du corps de la borne ; rangée « bornes d'armoire / câble / bornes de la boîte / fils / appareil » ; câble à 800 sous la borne d'armoire, boîte à 1600 (place du numéro de fil sous le câble).

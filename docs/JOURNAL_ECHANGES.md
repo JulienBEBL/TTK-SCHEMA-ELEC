@@ -565,3 +565,8 @@ Une entrée par échange : date, sujet, décisions [D], points ouverts [?], remi
 - Fait : mémoire relue (les deux dépôts). Release v46 **pas à jour** : H3 (voyant 24VELEC, X21.21 / X21.22, son fil) supprimé le 03/12, encore dessiné ; H2 / H4 sans référence (« À définir ») ; légende de la page 4 de l'implantation (« vue de face » au lieu de face arrière, Julien 07/12). Le reste de la v46 est juste (non réenregistrée par WinRelais).
 - Boucle (f40, v46, lue par calcul) : Y1 -4003- KM1 21-22 -4021- KM2 -4031- KF1 -4041- KF2 -4051- KA2 -4061- X40.11 - S4 3-4 -4071- X40.12 - Y2. Réponse : **NF 21-22** (contact miroir du LC1D09BD, R-22) ; le 13-14 (NO) sert aux retours automate (KM1, KM2, KA2).
 - Couleur : contestée une fois : orange = circuits exceptés (IEC 60204-1 13.2.4), « pas d'orange » décidé le 02/11 et le 20/11 ; orange en stock seulement en 1 mm² (stock du 20/11). Proposé : violet ou blanc 1 mm² (en stock). Décision de Julien attendue.
+
+## 08/12/2026 : boucle en rouge, v47
+- Julien : « je mettrais du rouge, je ne l'utilise pas ; mon 24VSEC et 24VELEC sont en violet et gris déjà. OK pour le rouge ? » ; « mets à jour le schéma élec ».
+- Réponse : rouge OK (rouge = commande en alternatif dans la norme, aucune sur TTK ; 1,5 mm² rouge en stock). Signalé : la mémoire disait 24VELEC rouge (20/11) ; quel 24 V est violet à confirmer.
+- Fait : v47 (H3, X21.21 / X21.22 et fils retirés), `saisie.json` suit ; contrôles à 0 ; v46 dans old/ ; rapport `docs/RAPPORT_v47_2026-12-08.md` ; mémoire (02, 03, 04, 05, 06, 10, README), README, CLAUDE.md. Écart CUSTOM signalé (symbole pas-à-pas du 01/12 hors dépôt).

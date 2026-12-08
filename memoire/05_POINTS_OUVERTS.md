@@ -216,9 +216,9 @@ Détail : `docs/RAPPORT_SEW_2026-11-26.md`.
 - Vitesse sans codeur (VFC^PLUS) : écart typique 0,2 × glissement nominal. Plaque : 1450 tr/min (Julien 26/11) : **0,94 tr/min par axe en sortie, 1,89 tr/min entre les 2 axes au pire** (≤ 2, marge 0,11). Écart typique, pas un maximum : à mesurer au banc [?].
 - QM1 / QM2 : **réglé le 26/11** : GV2ME10 montés (Julien), vérifiés sur la fiche Schneider, **réglage 6,3 A**, dessinés en v45. Reste : appel du variateur à la mise sous tension (Im 91 A, très probablement OK) à voir au 1er essai ; déclassement côte à côte non trouvé sur la fiche [?].
 - Sans réponse : dispersion entre 2 ensembles, échauffement, tension réseau, appel réseau, paramètre TF / réaction / réarmement. **Julien 26/11 : pas de relance de SEW** (« on reste tel quel ») ; à voir au banc.
-- **H3 supprimé** (Julien 03/12) : retirer le voyant H3, ses bornes X21.21 / X21.22 et son fil à la prochaine version du schéma ; R4 garde la place libre.
+- **H3 supprimé** (Julien 03/12) : **fait en v47 (08/12)** : voyant, bornes X21.21 / X21.22 et fils retirés ; `saisie.json` suit ; R4 garde la place libre. Dossier d'implantation pas régénéré.
 - Porte et fond (implantation v17, 03/12) : largeur de porte ≈ 450 contre ≈ 600 attendu, côté des charnières, bande percable de la plaque arrière, hauteur libre sous GH5 : à mesurer [?].
 
 ## Boucle Y1-Y2 de KA1 : contacts et couleur (question de Julien, 08/12)
 - Contacts : **NF 21-22 (miroirs)** de KM1, KM2, KF1, KF2, KA2, puis S4 ; fils 4003, 4021, 4031, 4041, 4051, 4061, 4071 (f40, v46) [C].
-- Couleur : Julien propose orange 1,5 mm² pour distinguer la boucle [?]. Contesté une fois le 08/12 : orange = circuits exceptés (04, « pas d'orange ») ; orange en stock en 1 mm² seulement (09). Alternative : violet ou blanc 1 mm². Courant de la boucle : entrée du relais, quelques mA [H] : 1 mm² suffit.
+- Couleur : orange contesté le 08/12 (circuits exceptés, pas en stock en 1,5). **Réglé le 08/12 : rouge 1,5 mm²** (Julien ; rouge libre, 24 V en violet et gris). Reste [?] : quel 24 V est violet (24VELEC d'après le 20/11).

@@ -61,7 +61,7 @@ Source : symboles CUSTOM posés (`outils/librairie/CUSTOM/`), passation du 29/10
 | B2 | ifm MN508S (RS 016-3138), capteur magnétique **codé** (confirmé par Julien le 02/11) | 2 NO + 1 NF, M12, 24 V 50 mA ; homologation sécurité et actionneur à vérifier |
 | B3 à B6 | RS PRO 902-6874 (Julien 17/11), contact **NF 11-12** [D 18/11, v32 ; avant : NO] | 0 = fin de course atteinte (fil coupé vu comme fin de course) |
 | H1 | RS PRO 199-9760, colonne 3 couleurs | |
-| H3 / H4 | Voyants 24 V ELEC présent / défaut | |
+| H4 | Voyant défaut | H3 (24 V ELEC présent) **supprimé** [D 03/12, Julien], retiré du schéma en v47 (08/12) |
 | P1 | Siemens KTP700 Basic PN 6AV2123-2GB03-0AX0 | |
 
 ## Automate et réseau (f60 à f63, switch f30)
@@ -110,7 +110,6 @@ Le schéma actuel demande 5 potentiels séparés (L+ capteurs pour les infos, vo
 | S1 | AU armoire (déjà par bornes X41.5x / X60.4x) | 41, 60 |
 | S4 | Bouton de réarmement XB4BA21 (boucle Y1-Y2 de KA1) | 40 |
 | H2 | Voyant « armoire sous tension » 230 V, blanc | 12 |
-| H3 | Voyant « 24VELEC présent » | 21 |
 | H4 | Voyant « défaut machine », rouge (sortie Q8.4) | 62 |
 H1 n'est pas sur la porte : c'est la colonne lumineuse de la machine.
 

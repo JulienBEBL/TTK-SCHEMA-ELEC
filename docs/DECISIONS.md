@@ -693,3 +693,8 @@ Statut : [D] décision de Julien · [C] confirmé · [H] hypothèse · [?] ouver
 - [C] Boucle Y1-Y2 de KA1 (f40, v46) : fils 4003, 4021, 4031, 4041, 4051, 4061, 4071 sur les **NF 21-22** (contacts miroirs) de KM1, KM2, KF1, KF2, KA2, puis S4 (NO) ; rappel de R-22 et du [D] du 02/11.
 - [?] Couleur des fils de la boucle : Julien propose orange 1,5 mm². Contesté une fois (orange = circuits exceptés, déjà écarté le 02/11 et le 20/11 ; orange en stock seulement en 1 mm²). Alternative proposée : violet ou blanc 1 mm². Décision de Julien attendue.
 - [C] Release v46 pas à jour : H3 à retirer (Julien 03/12), H2 / H4 sans référence, légende de la page 4 de l'implantation à corriger (Julien 07/12).
+
+## 08/12/2026 : boucle Y1-Y2 en rouge, v47
+- [D] Julien : fils de la boucle Y1-Y2 de KA1 (4003 à 4071) en **rouge 1,5 mm²**. Fil réel 24 V : violet et gris (Julien) ; [?] 24VELEC violet (24VSEC gris depuis le 20/11), à confirmer.
+- [C] v47 : H3 (Julien 03/12), bornes X21.21 / X21.22 et fils retirés ; `saisie.json` suit ; contrôles 0 / 0 / 0.
+- [?] Symbole `Moteur_pas-a-pas_bipolaire_generique.xsy` dans la librairie du PC (01/12), absent du dépôt, non utilisé.

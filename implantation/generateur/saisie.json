@@ -960,14 +960,6 @@
     },
     {
      "cable": "porte",
-     "fonction": "Voyant H3",
-     "bornes": [
-      "X21.21",
-      "X21.22"
-     ]
-    },
-    {
-     "cable": "porte",
      "fonction": "Voyant H4",
      "bornes": [
       "X63.21",
@@ -1930,7 +1922,7 @@
    ]
   ],
   "percage": 22.5,
-  "supprime": "H3 (voyant « 24VELEC présent ») supprimé par Julien le 03/12 : redondant (sans 24VELEC, IHM et CPU sont éteintes). Ses bornes X21.21 / X21.22 et le voyant sont encore au schéma : à retirer à la prochaine version du schéma."
+  "supprime": "H3 (voyant « 24VELEC présent ») supprimé par Julien le 03/12 : redondant (sans 24VELEC, IHM et CPU sont éteintes). Voyant, bornes X21.21 / X21.22 et fils retirés du schéma en v47 (08/12)."
  },
  "fond": {
   "_note": "Relevé Julien 03/12 : surface utile 900 x 300 mm, 4 plaques pleines de 90 cm sur la profondeur (≈ 90-100 mm de large, chevauchées). Presse-étoupes : tous en stock (Julien 03/12). Tailles [H] à contrôler avec les presse-étoupes réels et le diamètre des câbles.",

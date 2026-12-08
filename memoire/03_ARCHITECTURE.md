@@ -22,7 +22,7 @@ Numéros de folio : ceux **affichés depuis la v12** (dizaines, 02/11). Repères
 | IHM P1 (X71.21) | K2 : sorties 3L+ → colonne H1, voyant H4 (Q8.3 en réserve) |
 | KA1 : alimentation A1 | |
 | U1 / U2 : X5 (24 V de sauvegarde) | |
-| Voyant H3 | |
+| (voyant H3 supprimé en v47, Julien 03/12) | |
 
 - **Répartition validée par Julien le 29/10** (« ok pour le tableau actuel »).
 - **Noms (29/10, v7)** : **24VSEC** = T1 (bornier X33, alimente les contacts de KA1) ; **24VELEC** = T2 (bornier X31, électronique). Anciens noms : +24 V COMMANDE / +24 V ELEC.
@@ -102,7 +102,7 @@ Risques résiduels : sélecteur sans clé (capot shunté en Manu, choix du clien
 - Méthode : `docs/local/METHODE_BORNIERS.md`. Sur f70 / f71 : description de la provenance du fil **des deux côtés** de la borne.
 
 ## Bornes de porte et colonne (v17, 05/11)
-- Porte (règle de Julien : tous les appareils par des bornes ou aucun) : S1 X41.51-54 / X60.41-42, S4 X40.11-12, H2 X12.21-22 (230 V), H3 X21.21-22, H4 X62.21-22.
+- Porte (règle de Julien : tous les appareils par des bornes ou aucun) : S1 X41.51-54 / X60.41-42, S4 X40.11-12, H2 X12.21-22 (230 V), H4 X63.21-22 (H3 et X21.21-22 supprimés en v47, Julien 03/12).
 - Colonne H1 (machine, par câble) : X62.11 RD, X62.12 OG, X62.13 GN, X62.14 COM.
 
 ## Freins SEW en mode Manu (05/11)
@@ -114,7 +114,7 @@ Risques résiduels : sélecteur sans clé (capot shunté en Manu, choix du clien
 
 ## Implantation : répartiteurs (13/11)
 - **13/11 (Julien, monté)** : XR1 et XR2 **collés côte à côte sur le même rail que QS1 / QF1 (R2)** ; ce rail est plein. XR2 n'est plus sur le R4. Électriquement rien ne change (QF1 → XR1 → XR2, toujours non dessinés : renvois QF1 → bus f11). Ponts XR1 → XR2 : 1 pont 4 mm² par pôle, sauf indication contraire de Julien.
-- Conséquence : R4 = disjoncteurs QF4 à QF10, XD1, puis bornes de porte S1, S4, H3, H4, H2 (plus de XR2 devant). Rien ne peut plus être ajouté sur R2.
+- Conséquence : R4 = disjoncteurs QF4 à QF10, XD1, puis bornes de porte S1, S4, H4, H2 (H3 supprimé le 03/12) (plus de XR2 devant). Rien ne peut plus être ajouté sur R2.
 - À reporter par l'agent d'implantation (draw.io) dans sa prochaine version : XR2 déplacé de R4 vers R2.
 
 ## Bornes éclairage et ventilation (13/11, v27)

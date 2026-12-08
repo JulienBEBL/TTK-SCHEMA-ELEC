@@ -9,8 +9,8 @@ Assistant : lire d'abord `CLAUDE.md`, puis `memoire/` (README, 10, puis 01 à 09
 ## État actuel (26/11/2026)
 | | |
 |---|---|
-| Dernière version | **v46**, `schema/generes/release/TTK_2026-11-30_v46.xrs` (30/11 : B7 = RS PRO 0350398, type K ; détail dans `memoire/06_EN_COURS.md`) |
-| Contenu | 31 folios, 254 symboles, 708 fils, 93 renvois, 407 numéros de fil, 168 bornes ; boîte +BJM, plans de bornier f70-f73, liste des câbles f80, nomenclature f90-f92 générés par le script |
+| Dernière version | **v47**, `schema/generes/release/TTK_2026-12-08_v47.xrs` (08/12 : voyant H3 et bornes X21.21 / X21.22 supprimés ; détail dans `memoire/06_EN_COURS.md`) |
+| Contenu | 31 folios, 251 symboles, 702 fils, 93 renvois, 403 numéros de fil, 166 bornes ; boîte +BJM, plans de bornier f70-f73, liste des câbles f80, nomenclature f90-f92 générés par le script |
 | Contrôles | `sh outils/controles/tout.sh <essai.xrs> JJ/MM/AAAA` : tout à 0 (verifier : 0 erreur, 28 attentions connues) |
 | En attente | Relecture de la v45 par Julien dans WinRelais ; points ouverts : `memoire/05_POINTS_OUVERTS.md` |
 | Implantation de l'armoire | v13 (20/11, schéma v36), `implantation/release/` ; à régénérer (accord de Julien avant push) |
@@ -33,7 +33,7 @@ Assistant : lire d'abord `CLAUDE.md`, puis `memoire/` (README, 10, puis 01 à 09
 | 12 | Distribution 230 V : alimentations 24 V / 48 V, voyant H2, liaison PELV |
 | 13 | Distribution 230 V : éclairage, ventilation, prise de service |
 | 20 | 48 V CC et moteurs pas-à-pas (KA2, drivers U3 / U4, M3 / M4) |
-| 21 | Distribution 24 V CC (blocs X21.11 à X21.14, voyant H3) |
+| 21 | Distribution 24 V CC (blocs X21.11 à X21.14) |
 | 30 | Réseau PROFINET (switch K4, adresses IP) |
 | 31, 32 | Puissance variateur 1 / 2 (U1 / U2, résistances, moteurs M1 / M2) |
 | 40 | Relais de sécurité KA1 (boucle de retour, réarmement S4) |

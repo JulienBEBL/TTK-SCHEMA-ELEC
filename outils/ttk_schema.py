@@ -68,7 +68,7 @@ DESC_FOL.update({
     "13": "ALIMENTATIONS 24 V (-T1, -T2) ET 48 V (-T3), VOYANT -H2, LIAISON PELV",
     "14": "ECLAIRAGE, VENTILATION (BORNES -X13), PRISE DE SERVICE",
     "32": "COUPURE DU 48 V (-KA2), DRIVERS -U3 / -U4, MOTEURS -M3 / -M4",
-    "31": "BLOCS -X21.11 24VELEC, -X21.12 0 V, -X21.13 24VSEC, -X21.14 24 V CAPTEURS ; VOYANT -H3",
+    "31": "BLOCS -X21.11 24VELEC, -X21.12 0 V, -X21.13 24VSEC, -X21.14 24 V CAPTEURS",   # v47 : -H3 supprimé (Julien 03/12)
     "04": "PAR LIEU : RESEAU CLIENT, ARMOIRE +A1, BOITE +BJM, MACHINE +M, PUPITRE +P1 ET CABLES",   # v37 (D18)
     "54": "TOPOLOGIE : CPU, VARIATEURS, IHM, SWITCH ; ADRESSES IP (A DEFINIR)",                      # v37 (D15)
     "20": "VARIATEUR -U1, RESISTANCE -R1, MOTEUR -M1 (FREIN, SONDE TF)",
@@ -154,7 +154,7 @@ GROUPES = [
     ("X63", 1, "52", "Colonne -H1", "+M", [("X701.43", "RD"), ("X701.44", "OG"), ("X701.45", "GN"), ("X701.46", "COM")]),
     ("X40", 1, "40", "Réarmement -S4 (porte)", "porte", [("X721.7", ""), ("X721.8", "")]),
     ("X12", 2, "13", "Voyant -H2 230 V (porte)", "porte", [("X721.9", ""), ("X721.10", "")]),
-    ("X21", 2, "31", "Voyant -H3 (porte)", "porte", [("X721.11", ""), ("X721.12", "")]),
+    # v47 (Julien 03/12) : voyant -H3 et bornes -X21.21 / -X21.22 supprimés
     ("X63", 2, "52", "Voyant -H4 (porte)", "porte", [("X721.13", ""), ("X721.14", "")]),
     # 13/11 (Julien) : éclairage et ventilateurs par des bornes, rail R4 à la place laissée par XR2
     ("X13", 1, "14", "Eclairage armoire -EL1 / -EL2", "A1", [("X141.1", "L"), ("X141.2", "N")]),
@@ -974,7 +974,7 @@ BLOCS_A1 = (("pui", ["PUISSANCE (f10 à f14)", "-QS1, -QF1 20 A ; -QM1 / -KM1, -
                     ("sec", ["SECURITE (f40 à f43)", "relais -KA1, fusible -FA1"]),
                     ("api", ["AUTOMATE (f55 à f53)", "-K1 CPU 1214C, -K2 SM 1223, -K3 SM 1231 TC"]),
                     ("swi", ["RESEAU (f54)", "switch PROFINET -K4"]),
-                    ("por", ["PORTE", "-S1 AU, -S4 réarmement, -H2 / -H3 / -H4"]),
+                    ("por", ["PORTE", "-S1 AU, -S4 réarmement, -H2 / -H4"]),
                     ("bor", ["BORNIERS (f71 à f74)", "-X10 à -X64, terre -XPE1"]))
 # v40 (Julien 25/11 : forme) : blocs de l'armoire répartis sur toute la hauteur du cadre (écart égal entre blocs)
 GAP_A1 = (19200 - 400 - 2300 - sum(360 * len(l_) + 300 for _, l_ in BLOCS_A1)) // (len(BLOCS_A1) - 1) // 10 * 10
@@ -1367,16 +1367,7 @@ d31 = {"LPC_E": dep31(x314, "E", "24"),
 for ff in ("20", "21"):
     renvoi(f, d31["24V" + ff], ff, VAR[(ff, "24")], "24")
     renvoi(f, d31["0V" + ff], ff, VAR[(ff, "0V")], "0V")
-# voyant de porte -H3 (24VELEC présent) sous le bloc 24VELEC : broche 12 -> -X21.21 -> -H3 -> -X21.22 -> broche 8 du 0 V
-REP["P512"] = {"des": "Voyant porte : tension de commande présente", "fab": "À définir", "carac": "24 V CC - blanc ou vert", "loc": "+A1"}
-xh3 = x311["12"].x
-bh3a, bh3b = borne("X721.11", f, xh3, Y31 + 2400, fpos=(-900, -250)), borne("X721.12", f, xh3, Y31 + 6400, fpos=(-900, -250))
-p512 = decrit("Signalisation et voyants\\Voyant.xsy", "P512", f, xh3, Y31 + 4000, "Voyant porte : 24VELEC présent",
-              fpos=(600, 400), wrap=20, prefix="P", nomenc=True)
-W(f, [x311["12"], bh3a["1"]], "24")
-W(f, [bh3a["2"], p512["X1"]], "24")
-W(f, [p512["X2"], bh3b["1"]], "0V")
-W(f, [bh3b["2"], (xh3, Y31 + 7600), (x312["8"].x, Y31 + 7600), x312["8"]], "0V")
+# v47 (Julien 03/12) : voyant de porte -H3 (24VELEC présent) supprimé, avec ses bornes -X21.21 / -X21.22 et ses fils
 
 # ======================================================================== 32 48 V ET PAS-A-PAS
 # 02/11 : -T3 sur f13 ; ici 2 arrivées +48 V et 2 arrivées 0 V 48 (un + et un - par driver), sans bornier.
@@ -2043,7 +2034,7 @@ MEMES = [
     ["K521:Q8.0", "X701.43:1"], ["X701.43:2", "P511:RD"], ["K521:Q8.1", "X701.44:1"], ["X701.44:2", "P511:OG"],
     ["K521:Q8.2", "X701.45:1"], ["X701.45:2", "P511:GN"], ["P511:COM", "X701.46:1"],
     ["K521:Q8.4", "X721.13:1"], ["X721.13:2", "P513:X1"], ["P513:X2", "X721.14:1"],
-    ["X721.11:2", "P512:X1"], ["P512:X2", "X721.12:1"], ["X721.9:2", "H2:X1"], ["H2:X2", "X721.10:1"],
+    ["X721.9:2", "H2:X1"], ["H2:X2", "X721.10:1"],
     # entrées automate
     ["K501:I0.0", "X711.6:2"], ["K501:I0.1", "S411:14"], ["K501:I0.2", "X701.4:2"], ["K501:I0.3", "X701.8:2"],
     ["K501:I0.4", "X711.12:2"], ["K501:I0.5", "X711.18:2"], ["K501:I0.6", "X701.10:2"], ["K501:I0.7", "X701.12:2"],
@@ -2053,9 +2044,9 @@ MEMES = [
      "X711.11:1", "X711.17:1", "S411:13", "KM1:13", "KM2:13", "Q423:13"],
     ["X313:1", "K521:3L+", "F401:2"], ["F401:1", "K401:13", "K401:23", "K401:33"],
     ["X311:1", "K401:A1", "K501:L+", "K501:2L+", "K521:L+",
-     "K531:L+", "K541:V1+", "X721.11:1", "T201:X5:24V", "T211:X5:24V", "X711.21:2"],
+     "K531:L+", "K541:V1+", "T201:X5:24V", "T211:X5:24V", "X711.21:2"],
     ["X312:1", "K401:A2", "K501:M", "K501:1M", "K501:2M", "K521:M", "K521:3M", "K531:M", "K541:V1-",
-     "KM1:A2", "KM2:A2", "Q421:A2", "Q422:A2", "Q423:A2", "X701.46:2", "X721.12:2", "X721.14:2",
+     "KM1:A2", "KM2:A2", "Q421:A2", "Q422:A2", "Q423:A2", "X701.46:2", "X721.14:2",
      "T201:X5:GND", "T211:X5:GND", "T201:X6:2",
      "T322:PUL-", "T322:DIR-", "T322:ENA-", "T323:PUL-", "T323:DIR-", "T323:ENA-", "X711.22:2"],
     ["K501:FE", "P601:FE", "X101.VJ:2", "T301:PE", "T302:PE", "X36.1:2", "X131:PE", "T321:PE",
@@ -2226,7 +2217,6 @@ RAILS_X70 = [
         _g("Ventilation EV1 / EV2", ["X142.1", "X142.2"]),
         ("AU -S1", [(f"X721.{n}", "") for n in range(1, 7)]),
         ("Réarmement -S4", [("X721.7", ""), ("X721.8", "")]),
-        ("Voyant -H3", [("X721.11", ""), ("X721.12", "")]),
         ("Voyant -H4", [("X721.13", ""), ("X721.14", "")]),
         ("Voyant -H2 230 V", [("X721.9", ""), ("X721.10", "")])]),
     ("R3 : distribution 24 V et liaison PELV (internes)", [
